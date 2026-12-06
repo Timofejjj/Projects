@@ -1,0 +1,16 @@
+num,problem_id,difficulty,mode,category,base_solved,base_failure_reason,final_solved,final_failure_reason,base_tokens,final_tokens
+1,119,interview,stdin,both_failed,нет,placeholder_rejected,нет,wrong_answer,544,457
+2,150,interview,fn,both_failed,нет,runtime_error,нет,runtime_error,579,195
+3,165,interview,fn,both_failed,нет,wrong_answer,нет,runtime_error,534,216
+4,231,interview,fn,both_solved,РЕШЕНО,passed,РЕШЕНО,passed,325,250
+5,233,interview,fn,base_fail_final_solved,нет,runtime_error,РЕШЕНО,passed,519,278
+6,237,interview,fn,both_failed,нет,wrong_answer,нет,wrong_answer,528,282
+7,331,interview,fn,base_solved_final_fail,РЕШЕНО,passed,нет,runtime_error,457,292
+8,379,interview,fn,base_solved_final_fail,РЕШЕНО,passed,нет,runtime_error,513,242
+9,505,interview,fn,both_solved,РЕШЕНО,passed,РЕШЕНО,passed,409,185
+10,526,interview,stdin,base_solved_final_fail,РЕШЕНО,passed,нет,runtime_error,397,274
+11,684,interview,stdin,both_solved,РЕШЕНО,passed,РЕШЕНО,passed,90,49
+12,909,interview,stdin,base_fail_final_solved,нет,wrong_answer,РЕШЕНО,passed,604,183
+13,1046,interview,stdin,base_fail_final_solved,нет,wrong_answer,РЕШЕНО,passed,422,282
+14,1070,interview,stdin,both_solved,РЕШЕНО,passed,РЕШЕНО,passed,280,77
+15,1299,interview,stdin,base_fail_final_solved,нет,wrong_answer,РЕШЕНО,passed,432,147

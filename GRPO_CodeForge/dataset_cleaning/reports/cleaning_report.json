@@ -1,0 +1,35 @@
+{
+  "dataset": "D:\\BSU\\course_Work_2\\dataset\\test_dataset\\test_tasks.jsonl",
+  "backup": "D:\\BSU\\course_Work_2\\dataset\\test_dataset\\test_tasks.jsonl.bak",
+  "fixed_problem_ids": [
+    421,
+    2522,
+    2442,
+    327,
+    331,
+    2425,
+    237,
+    150,
+    231,
+    505,
+    165,
+    501,
+    2437
+  ],
+  "verdicts": {
+    "421": "UNWRAP_OK",
+    "2522": "FIX_OUTPUT",
+    "2442": "UNWRAP_OK",
+    "327": "FIX_OUTPUT",
+    "331": "FIX_OUTPUT",
+    "2425": "FIX_OUTPUT",
+    "237": "FIX_OUTPUT",
+    "150": "UNWRAP_OK",
+    "231": "UNWRAP_OK",
+    "505": "UNWRAP_OK",
+    "165": "FIX_OUTPUT",
+    "501": "UNWRAP_OK",
+    "2437": "UNWRAP_OK"
+  },
+  "note": "inputs/outputs заменены значениями из new_inputs/new_outputs в reports/clean_analysis.json; остальные поля не тронуты."
+}

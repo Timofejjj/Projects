@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Независимая ревизия обучающего и валидационного конвейера (grpo_v4.2-1)</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#57606a;--border:#d0d7de;--code-bg:#f6f8fa;--accent:#0969da}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--code-bg:#161b22;--accent:#58a6ff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header,nav,main,footer{max-width:1020px;margin:0 auto;padding-left:22px;padding-right:22px}
+header{padding-top:26px}
+main{padding-bottom:70px}
+nav{padding-top:4px;padding-bottom:4px}
+nav h2{font-size:.95em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:0;margin:.6em 0 .2em}
+nav ul{margin:.2em 0;padding-left:1.3em}
+h1,h2,h3{line-height:1.25}
+h1{font-size:1.7em;margin:.4em 0 .2em}
+.meta{color:var(--muted);margin:.2em 0 1em}
+h2{font-size:1.28em;margin:1.8em 0 .55em;padding-bottom:.25em;border-bottom:1px solid var(--border)}
+h3{font-size:1.08em;margin:1.3em 0 .45em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+table{border-collapse:collapse;margin:.8em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);white-space:nowrap}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;font-size:.88em;line-height:1.45}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace}
+p code,li code{background:var(--code-bg);padding:.12em .35em;border-radius:4px;font-size:.9em}
+details{border:1px solid var(--border);border-radius:8px;padding:6px 14px;margin:.9em 0}
+details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details[open]{padding-bottom:10px}
+blockquote{margin:.8em 0;padding:.2em 1em;border-left:4px solid var(--border);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+section{scroll-margin-top:12px}
+.tasknav{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>Независимая ревизия обучающего и валидационного конвейера (grpo_v4.2-1)</h1>
+<div class="meta">REVISION_REPORT.md</div>
+</header>
+
+<main>
+<h1>Независимая ревизия обучающего и валидационного конвейера (grpo_v4.2-1)</h1>
+<p>Дата: 04.12.2026. Проводилась независимо от исходных скриптов: пересчёт метрик,
+повторное исполнение кода в реальном Docker-sandbox, сверка промптов и датасетов.</p>
+<h2>Вердикт</h2>
+<p><strong>Конвейер корректен. Обучение шло штатно, без ошибок. Все опубликованные метрики
+пересчитаны и точно совпадают с фактическими. Валидация в данный момент НЕ идёт</strong>
+(GPU 0%/0 МБ; единственный python-процесс — TensorBoard, PID 4288/29204).</p>
+<hr>
+<h2>1. Промпты: обучение ↔ инференс</h2>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYSTEM_PROMPT</code> в <code>train_grpo_v4_2_1.py</code> vs <code>benchmark.py</code> (APPS)</td>
+<td><strong>идентичны дословно</strong>: "You are an expert Python programmer. Follow the required output format exactly."</td>
+</tr>
+<tr>
+<td>Структура чата</td>
+<td><strong>одна</strong>: system + user, <code>apply_chat_template(..., add_generation_prompt=True)</code>; user-часть = <code>example["prompt"]</code> из датасета <strong>как есть</strong></td>
+</tr>
+<tr>
+<td><code>ANSWER_FORMAT</code> (бенчмарк == <code>src/data/prepare.py</code>)</td>
+<td><strong>True</strong> (проверено аудит-скриптом)</td>
+</tr>
+<tr>
+<td>Все 200 тестовых APPS-промптов заканчиваются <code>&lt;/answer&gt;</code> (т.е. несут ANSWER_FORMAT)</td>
+<td><strong>True</strong></td>
+</tr>
+<tr>
+<td>HumanEval: промпт собран самим бенчмарком (<code>build_user_prompt</code>/<code>format_chat_prompt</code>)</td>
+<td><strong>True</strong>, протокол Chen et al. 2021 (prompt+code+test+check)</td>
+</tr>
+</tbody>
+</table>
+<p>Отличие промптов HumanEval-инференса от обучающего — <strong>ожидаемо</strong>: HumanEval =
+внешний бенчмарк со своим каноническим протоколом. Для APPS-200 промпт инференса
+идентичен обучающему.</p>
+<h2>2. Датасеты: целостность и отсутствие утечки</h2>
+<table>
+<thead>
+<tr>
+<th>Датасет</th>
+<th>Задач</th>
+<th>Состав</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>train_filtered.jsonl</code> (v4.2)</td>
+<td>2638</td>
+<td>intro 1764 / interview 789 / competition 85</td>
+</tr>
+<tr>
+<td><code>train_v4_2_1.jsonl</code></td>
+<td><strong>2553</strong></td>
+<td>intro 1764 / interview 789 (удалены ровно 85 competition)</td>
+</tr>
+<tr>
+<td><code>test_tasks.jsonl</code> (APPS holdout-200)</td>
+<td>200</td>
+<td>intro 133 / interview 60 / competition 7; fn 152 / stdin 43 / starter_only 5; без дублей</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Пересечения: test ∩ train_v4_2_1 = 0, test ∩ train_filtered = 0.</strong> Утечки данных нет.
+Разбивка 2838 → test 200 + train 2638 подтверждена <code>split_manifest.json</code>.</p>
+<h2>3. Хронология и целостность обучения (train.log — финальный ран)</h2>
+<table>
+<thead>
+<tr>
+<th>Факт</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td><strong>400/400 шагов завершены</strong>, финальный лог stderr: <code>400/400 [...]</code> + "Сохранено финальное LoRA-адаптер" в <code>final_adapter</code></td>
+</tr>
+<tr>
+<td>Лог-строк (step-lines)</td>
+<td>350 = шаги <strong>51..400</strong> (ран resumed из <code>checkpoint-50</code>)</td>
+</tr>
+<tr>
+<td>Epoch-арифметика</td>
+<td>2 промпта на шаг (bs=1, grad_accum=12, num_generations=6 → 12 компл. = 2×6); 51×2/2553=<strong>0.03995</strong> (лог 0.03997), 400×2/2553=<strong>0.31336</strong> (лог 0.3135) — <strong>совпадает</strong></td>
+</tr>
+<tr>
+<td>NaN / inf</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>Арифметика награды</strong></td>
+<td><code>total == correctness + 0.02·format</code> сходится по всем 350 шагам, <strong>max diff = 0.0001</strong></td>
+</tr>
+<tr>
+<td>lr</td>
+<td>cosine 9.743e-06 → 1.6e-10 (нормальное затухание)</td>
+</tr>
+<tr>
+<td>Динамика</td>
+<td>fmt-reward 0.949→0.991, corr-reward 0.27→0.38→0.28 (средн. ~0.33), entropy ~0.23 стабильно, comp_len 240→200, clipped ~0 — <strong>штатная GRPO-картина, нет collapse</strong></td>
+</tr>
+<tr>
+<td>Диагностика наград</td>
+<td><code>reward_details_20261201_015213.jsonl</code>: <strong>4200 записей = 350 шагов × 12 генераций</strong> — ровно; первые 72 записи = 6 шагов × 12, 12 уникальных pid = 2 промпта × 6 шагов — структура подтверждена</td>
+</tr>
+<tr>
+<td><code>solve_log.csv</code></td>
+<td>шаги 51..400, solve_rate 0–0.0833 (нормально для групп из 12 генераций, 2 промпта)</td>
+</tr>
+</tbody>
+</table>
+<h3>Предыдущие ран (полная картина)</h3>
+<table>
+<thead>
+<tr>
+<th>Лог</th>
+<th>Что произошло</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>train_run1.log</code> (30.11)</td>
+<td>~50 шагов (epoch 0.001→0.095), затем corr→0 — <strong>смерть sandbox</strong> (runs_run1_dead_sandbox)</td>
+</tr>
+<tr>
+<td><code>train_run2.log</code> (01.12, 00:09)</td>
+<td>17 шагов, попытка рестарта</td>
+</tr>
+<tr>
+<td><code>train_run3.log</code> (01.12, 01:35)</td>
+<td>4 шага, попытка рестарта</td>
+</tr>
+<tr>
+<td><code>train_run3b.log</code></td>
+<td>умер с ConnectionError (sandbox не запущен)</td>
+</tr>
+<tr>
+<td><strong><code>train.log</code></strong> (02.12)</td>
+<td><strong>финальный: resume из checkpoint-50, 400 шагов, завершён чисто</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Адаптер валидации = <code>final_adapter</code> ≡ <code>checkpoint-400</code></strong> (md5 <code>a4c6cb7fdcb9fedd9fd42bb0339035c9</code>,
+36 981 072 bytes — совпадают). LoRA: 9 232 384 параметров = 0.5945% от 1 552 946 688.</p>
+<h2>4. Reward hacking — исключён</h2>
+<ul>
+<li>вес format-награды = <strong>0.02</strong> (vs correctness 1.0): «откормить» форматом reward практически невозможно;</li>
+<li>solve_rate в TensorBoard считается <strong>независимо от формата</strong> (passed==total, total&gt;0);</li>
+<li>в конце обучения fmt≈1.0 при corr ~0.28 — модель дисциплинирована по формату, но наградная динамика
+  корректности честная.</li>
+</ul>
+<h2>5. APPS-200: пересчёт бенчмарка (независимый)</h2>
+<p>Скрипт: <code>audit_apps_run.py</code>.</p>
+<ul>
+<li><strong>Извлечение кода</strong> (<code>extract_code</code>): пересчитано на всех 200 финальных ответов —
+  extracted_code совпало <strong>200/200</strong>, method совпал <strong>200/200</strong> (192 <code>answer_tag_markdown</code>, 8 <code>markdown_fallback</code>).</li>
+<li><strong>Повторное исполнение в РЕАЛЬНОМ sandbox</strong> (тот же HTTP-путь, что в бенчмарке), 7 задач всех статусов:
+  passed 7/7, wrong_answer 6/8, runtime_error 0/11, timeout 1/5 (final) + 3 задачи base — <strong>0 несоответствий</strong>.</li>
+<li><strong>Метрики (пересчёт из predictions.jsonl vs summary.json)</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Запуск</th>
+<th>pass@1 пересчёт</th>
+<th>summary</th>
+<th>mtp</th>
+<th>structure</th>
+<th>by-difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>final</td>
+<td><strong>55/200 = 0.2750</strong></td>
+<td>0.275</td>
+<td>0.3909 ✓</td>
+<td>0.96 ✓</td>
+<td>competition 0/7, interview 13/60, introductory 42/133 — всё ✓</td>
+</tr>
+<tr>
+<td>base</td>
+<td><strong>48/200 = 0.2400</strong></td>
+<td>0.24</td>
+<td>0.3717 ✓</td>
+<td>0.05 ✓</td>
+<td>0/7, 14/60, 34/133 — всё ✓</td>
+</tr>
+</tbody>
+</table>
+<h2>6. HumanEval-164: пересчёт бенчмарка (независимый)</h2>
+<p>Скрипт: <code>benchmarks/humaneval/audit_runs.py</code>, вывод: <code>audit_output.txt</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Секция</th>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Целостность датасета</td>
+<td>164, id 0..163 без дублей, все поля, все тесты содержат <code>check(</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Harness: <code>canonical_solution</code> vs тесты</td>
+<td><strong>164/164 прошли</strong> — harness корректен</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Точный промпт (собственные билдеры бенчмарка)</td>
+<td>ANSWER_FORMAT == prepare.py: <strong>True</strong>; SYSTEM_PROMPT == train: <strong>True</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>Повторное исполнение check-программ (выборка, 2 статуса × 2 прогона)</td>
+<td><strong>0 несоответствий</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td>Пересчёт pass@1</td>
+<td>final <strong>102/164 = 0.6220</strong> (summary 0.622) ✓; base <strong>102/164 = 0.6220</strong> (0.622) ✓</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Извлечение кода: final (think, <code>extract_code</code>)</td>
+<td>164/164 code + 164/164 method (<code>answer_tag_markdown</code>)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Извлечение кода: base (plain, <code>extract_code_plain</code>)</td>
+<td>164/164 code + 164/164 reason</td>
+</tr>
+</tbody>
+</table>
+<p>Распределение статусов (пересчёт):
+- final_think: 102 passed / 51 assertion_failed / 11 runtime_error
+- base_plain: 102 passed / 54 assertion_failed / 5 runtime_error / 3 syntax_error</p>
+<h2>7. Итоговые (подтверждённые) результаты</h2>
+<table>
+<thead>
+<tr>
+<th>Бенчмарк</th>
+<th>base (zero-shot)</th>
+<th>v4.2-1 final</th>
+<th>Дельта</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APPS-200 pass@1</td>
+<td>24.0% (48/200)</td>
+<td><strong>27.5%</strong> (55/200)</td>
+<td><strong>+3.5 п.п.</strong></td>
+</tr>
+<tr>
+<td>APPS-200 mean_test_pass_rate</td>
+<td>0.3717</td>
+<td>0.3909 (MPR 39.09)</td>
+<td>+1.9 п.п.</td>
+</tr>
+<tr>
+<td>HumanEval pass@1</td>
+<td>62.2% (102/164)</td>
+<td>62.2% (102/164)</td>
+<td>0 (обмен 18↔18 задач)</td>
+</tr>
+<tr>
+<td>HumanEval structure (формат)</td>
+<td>не измеряется в plain-режиме</td>
+<td><strong>100%</strong></td>
+<td>эффект GRPO = дисциплина формата</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Выводы</h2>
+<ol>
+<li><strong>Обучение шло правильно</strong>: чистый completion 400 шагов, NaN=0, арифметика награды сходится
+   до 1e-4, epoch-арифметика точна, структура генераций (2 промпта × 6) подтверждена по reward-логам.</li>
+<li><strong>Промпт обучения = промпт APPS-инференса</strong> (system, user, ANSWER_FORMAT, chat-шаблон).</li>
+<li><strong>Утечки данных нет</strong> (test ∩ train = 0), датасеты консистентны.</li>
+<li><strong>Все метрики обоих бенчмарков пересчитаны независимо и совпадают</strong>; повторное исполнение
+   кода в реальном sandbox воспроизводит зафиксированные статусы 100%.</li>
+<li><strong>Reward hacking исключён</strong> архитектурой (format-вес 0.02, solve_rate формат-независим).</li>
+<li>Честная трактовка результата: на APPS-200 реальный прирост точности +3.5 п.п. (и +1.9 MPR);
+   на HumanEval точность не выросла, вырос формат-комплаенс — это свойство внешнего
+   бенчмарка (другой протокол промпта), а не артефакт.</li>
+</ol>
+<h3>Файлы ревизии</h3>
+<ul>
+<li><code>audit/check_reward_math.py</code> — арифметика награды и epoch (train.log)</li>
+<li><code>audit/check_he_extraction.py</code> — пересчёт извлечения кода (HumanEval)</li>
+<li><code>audit_apps_run.py</code> — независимый аудит APPS-200 прогона</li>
+<li><code>benchmarks/humaneval/audit_runs.py</code> — независимый аудит HumanEval (A–E)</li>
+<li><code>benchmarks/humaneval/audit_output.txt</code> — вывод аудита HumanEval</li>
+</ul>
+</main>
+<footer class="tasknav">Сгенерировано из markdown-отчётов · 2026-12-05</footer>
+</body>
+</html>

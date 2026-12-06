@@ -1,0 +1,1 @@
+Официальный OpenAI HumanEval (164 задач, Chen et al. 2021). Скачан из github:openai/human-eval:data/HumanEval.jsonl.gz; поле test_imports восстановлено из prompt'а. Для второго (внешнего) бенчмарка курсовой работы.

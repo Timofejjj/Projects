@@ -1,0 +1,63 @@
+{
+  "benchmark": "OpenAI HumanEval",
+  "protocol": "official (prompt + completion + test + check(entry_point))",
+  "dataset": "github:openai/human-eval:data/HumanEval.jsonl.gz",
+  "config": {
+    "run_name": "smoke_base_plain",
+    "base_model_path": "models\\base\\Qwen2.5-Coder-1.5B-Instruct",
+    "adapter_path": null,
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "max_new_tokens": 1024,
+    "think_mode": "plain",
+    "seed": 42,
+    "exec_timeout": 10.0,
+    "sandbox": "docker:grpo_sandbox",
+    "limit": 3
+  },
+  "wall_time_sec": 25.45,
+  "overall": {
+    "num_problems": 3,
+    "num_total_samples": 3,
+    "correctness": {
+      "pass@1": 1.0,
+      "syntax_valid_rate": 1.0,
+      "code_extracted_rate": 1.0
+    },
+    "format_compliance": {
+      "structure_ok_rate": null,
+      "code_block_ok_rate": null,
+      "clean_end_ok_rate": null,
+      "truncation_rate": 0.0
+    },
+    "code_quality_radon_all_valid": {
+      "count": 3,
+      "avg_sloc": 8.3333,
+      "avg_cyclomatic_complexity": 3.3333,
+      "avg_maintainability_index": 73.1833
+    },
+    "code_quality_radon_solved_only": {
+      "count": 3,
+      "avg_sloc": 8.3333,
+      "avg_cyclomatic_complexity": 3.3333,
+      "avg_maintainability_index": 73.1833
+    },
+    "efficiency": {
+      "avg_prompt_tokens": 163.0,
+      "avg_generated_tokens": 66.0,
+      "avg_generation_time_sec": 8.0513,
+      "avg_execution_time_sec": 0.3093,
+      "avg_think_chars": 0.0
+    },
+    "failure_reasons": {
+      "passed": 3
+    },
+    "solved_task_ids": [
+      "HumanEval/0",
+      "HumanEval/1",
+      "HumanEval/2"
+    ],
+    "failed_task_ids": []
+  }
+}

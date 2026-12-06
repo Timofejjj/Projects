@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>model_answer_comparison</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#57606a;--border:#d0d7de;--code-bg:#f6f8fa;--accent:#0969da}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--code-bg:#161b22;--accent:#58a6ff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header,nav,main,footer{max-width:1020px;margin:0 auto;padding-left:22px;padding-right:22px}
+header{padding-top:26px}
+main{padding-bottom:70px}
+nav{padding-top:4px;padding-bottom:4px}
+nav h2{font-size:.95em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:0;margin:.6em 0 .2em}
+nav ul{margin:.2em 0;padding-left:1.3em}
+h1,h2,h3{line-height:1.25}
+h1{font-size:1.7em;margin:.4em 0 .2em}
+.meta{color:var(--muted);margin:.2em 0 1em}
+h2{font-size:1.28em;margin:1.8em 0 .55em;padding-bottom:.25em;border-bottom:1px solid var(--border)}
+h3{font-size:1.08em;margin:1.3em 0 .45em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+table{border-collapse:collapse;margin:.8em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);white-space:nowrap}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;font-size:.88em;line-height:1.45}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace}
+p code,li code{background:var(--code-bg);padding:.12em .35em;border-radius:4px;font-size:.9em}
+details{border:1px solid var(--border);border-radius:8px;padding:6px 14px;margin:.9em 0}
+details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details[open]{padding-bottom:10px}
+blockquote{margin:.8em 0;padding:.2em 1em;border-left:4px solid var(--border);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+section{scroll-margin-top:12px}
+.tasknav{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>model_answer_comparison</h1>
+<div class="meta">Реальные ответы base vs grpo_v4.2-1 final · читаемая HTML-версия</div>
+</header>
+<nav><h2>Содержание</h2><ul>
+<li><a href="#README">Сравнение реальных ответов на HumanEval: base vs grpo_v4.2-1 final</a></li>
+<li><a href="#task_01_0_only_base">Задача 1/15: HumanEval/0</a></li>
+<li><a href="#task_02_1_both">Задача 2/15: HumanEval/1</a></li>
+<li><a href="#task_03_10_none">Задача 3/15: HumanEval/10</a></li>
+<li><a href="#task_04_100_only_base">Задача 4/15: HumanEval/100</a></li>
+<li><a href="#task_05_101_none">Задача 5/15: HumanEval/101</a></li>
+<li><a href="#task_06_102_only_final">Задача 6/15: HumanEval/102</a></li>
+<li><a href="#task_07_103_none">Задача 7/15: HumanEval/103</a></li>
+<li><a href="#task_08_104_only_final">Задача 8/15: HumanEval/104</a></li>
+<li><a href="#task_09_105_both">Задача 9/15: HumanEval/105</a></li>
+<li><a href="#task_10_107_both">Задача 10/15: HumanEval/107</a></li>
+<li><a href="#task_11_11_both">Задача 11/15: HumanEval/11</a></li>
+<li><a href="#task_12_111_only_base">Задача 12/15: HumanEval/111</a></li>
+<li><a href="#task_13_117_only_final">Задача 13/15: HumanEval/117</a></li>
+<li><a href="#task_14_118_only_final">Задача 14/15: HumanEval/118</a></li>
+<li><a href="#task_15_121_only_base">Задача 15/15: HumanEval/121</a></li>
+</ul></nav>
+<main>
+<section id="README">
+<h1>Сравнение реальных ответов на HumanEval: base vs grpo_v4.2-1 final</h1>
+<p>Подборка из <strong>15 задач</strong> официального HumanEval-бенчмарка (164 задачи, seed 42, greedy, n=1).
+Обе модели решали <strong>одни и те же задачи</strong>; ниже — полные сырые ответы.</p>
+<p><strong>Как читать каждый файл задачи:</strong></p>
+<ol>
+<li><strong>Вердикт</strong> — таблица: итог, причина провала, токены;</li>
+<li><strong>Промпт</strong> — заголовок функции с docstring (то, что модель должна была дополнить);</li>
+<li><strong>Ответы моделей</strong> — извлечённый код, который реально проверял check(); полный сырой ответ свёрнут.</li>
+</ol>
+<ul>
+<li>Базовая: Qwen2.5-Coder-1.5B-Instruct (plain-режим, без think-требования) — решило <strong>102/164</strong></li>
+<li>Дообученная: grpo_v4.2-1 final (GRPO, think-режим) — решило <strong>102/164</strong></li>
+</ul>
+<p>Пересечение решений:</p>
+<ul>
+<li>обе решили: <strong>84</strong></li>
+<li>только дообученная: <strong>18</strong></li>
+<li>только база: <strong>18</strong></li>
+<li>обе не решили: <strong>44</strong></li>
+</ul>
+<p>Состав подборки:</p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>task_id</th>
+<th>Категория</th>
+<th>base</th>
+<th>final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#task_01_0_only_base">task_01_0_only_base.md</a></td>
+<td>HumanEval/0</td>
+<td>База решила -&gt; дообученная НЕ решила</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_02_1_both">task_02_1_both.md</a></td>
+<td>HumanEval/1</td>
+<td>Обе модели решили</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_03_10_none">task_03_10_none.md</a></td>
+<td>HumanEval/10</td>
+<td>Обе не решили</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_04_100_only_base">task_04_100_only_base.md</a></td>
+<td>HumanEval/100</td>
+<td>База решила -&gt; дообученная НЕ решила</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_05_101_none">task_05_101_none.md</a></td>
+<td>HumanEval/101</td>
+<td>Обе не решили</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_06_102_only_final">task_06_102_only_final.md</a></td>
+<td>HumanEval/102</td>
+<td>База НЕ решила -&gt; дообученная РЕШИЛА</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_07_103_none">task_07_103_none.md</a></td>
+<td>HumanEval/103</td>
+<td>Обе не решили</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_08_104_only_final">task_08_104_only_final.md</a></td>
+<td>HumanEval/104</td>
+<td>База НЕ решила -&gt; дообученная РЕШИЛА</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_09_105_both">task_09_105_both.md</a></td>
+<td>HumanEval/105</td>
+<td>Обе модели решили</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_10_107_both">task_10_107_both.md</a></td>
+<td>HumanEval/107</td>
+<td>Обе модели решили</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_11_11_both">task_11_11_both.md</a></td>
+<td>HumanEval/11</td>
+<td>Обе модели решили</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_12_111_only_base">task_12_111_only_base.md</a></td>
+<td>HumanEval/111</td>
+<td>База решила -&gt; дообученная НЕ решила</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="#task_13_117_only_final">task_13_117_only_final.md</a></td>
+<td>HumanEval/117</td>
+<td>База НЕ решила -&gt; дообученная РЕШИЛА</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_14_118_only_final">task_14_118_only_final.md</a></td>
+<td>HumanEval/118</td>
+<td>База НЕ решила -&gt; дообученная РЕШИЛА</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="#task_15_121_only_base">task_15_121_only_base.md</a></td>
+<td>HumanEval/121</td>
+<td>База решила -&gt; дообученная НЕ решила</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p>Источники:
+- D:\BSU\course_Work_2\benchmarks\humaneval\results\grpo_v4.2-1_final_think_20261204_105256 (summary.json, predictions.jsonl, per_problem.csv)
+- D:\BSU\course_Work_2\benchmarks\humaneval\results\base_qwen2.5_coder_1.5b_plain_20261204_121918 (summary.json, predictions.jsonl, per_problem.csv)</p>
+</section>
+<hr>
+<section id="task_01_0_only_base">
+<h1>Задача 1/15: HumanEval/0</h1>
+<ul>
+<li>функция: <strong><code>has_close_elements</code></strong></li>
+<li>категория: <strong>База решила -&gt; дообученная НЕ решила</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>тест check() провален: AssertionError</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>68</td>
+<td>110</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Откат после дообучения: база дала верное решение, дообученная модель — тест check() провален: AssertionError.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -&gt; bool:
+    &quot;&quot;&quot; Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    &gt;&gt;&gt; has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    &gt;&gt;&gt; has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 68 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 8.882 с, проверка 0.343 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">from typing import List
+
+def has_close_elements(numbers: List[float], threshold: float) -&gt; bool:
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) &lt; threshold:
+                return True
+    return False
+</code></pre>
+<details><summary>Полный сырой ответ модели (68 токенов)</summary>
+
+
+<pre><code>```python
+from typing import List
+
+def has_close_elements(numbers: List[float], threshold: float) -&gt; bool:
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) &lt; threshold:
+                return True
+    return False
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 110 · извлечение: answer_tag_markdown · think: 201 симв. · truncated: False</li>
+<li>Время: генерация 20.36 с, проверка 0.382 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def has_close_elements(numbers: List[float], threshold: float) -&gt; bool:
+    for i in range(len(numbers) - 1):
+        if abs(numbers[i] - numbers[i + 1]) &lt; threshold:
+            return True
+    return False
+</code></pre>
+<details><summary>Полный сырой ответ модели (110 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through the list of numbers and check if any two consecutive numbers have a difference less than the given threshold. We can use a simple loop to achieve this.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def has_close_elements(numbers: List[float], threshold: float) -&gt; bool:
+    for i in range(len(numbers) - 1):
+        if abs(numbers[i] - numbers[i + 1]) &lt; threshold:
+            return True
+    return False
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_02_1_both">
+<h1>Задача 2/15: HumanEval/1</h1>
+<ul>
+<li>функция: <strong><code>separate_paren_groups</code></strong></li>
+<li>категория: <strong>Обе модели решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>108</td>
+<td>176</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Обе модели дали верное решение (оба check() прошли).</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">from typing import List
+
+
+def separate_paren_groups(paren_string: str) -&gt; List[str]:
+    &quot;&quot;&quot; Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    &gt;&gt;&gt; separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 108 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 11.708 с, проверка 0.312 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">from typing import List
+
+def separate_paren_groups(paren_string: str) -&gt; List[str]:
+    result = []
+    current_group = ''
+    depth = 0
+
+    for char in paren_string.replace(' ', ''):
+        if char == '(':
+            depth += 1
+            current_group += char
+        elif char == ')':
+            depth -= 1
+            current_group += char
+            if depth == 0:
+                result.append(current_group)
+                current_group = ''
+
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (108 токенов)</summary>
+
+
+<pre><code>```python
+from typing import List
+
+def separate_paren_groups(paren_string: str) -&gt; List[str]:
+    result = []
+    current_group = ''
+    depth = 0
+
+    for char in paren_string.replace(' ', ''):
+        if char == '(':
+            depth += 1
+            current_group += char
+        elif char == ')':
+            depth -= 1
+            current_group += char
+            if depth == 0:
+                result.append(current_group)
+                current_group = ''
+
+    return result
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 176 · извлечение: answer_tag_markdown · think: 276 симв. · truncated: False</li>
+<li>Время: генерация 30.225 с, проверка 0.295 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def separate_paren_groups(paren_string: str) -&gt; List[str]:
+    paren_string = paren_string.replace(&quot; &quot;, &quot;&quot;)  # Remove spaces
+    result = []
+    depth = 0
+    current_group = &quot;&quot;
+
+    for char in paren_string:
+        if char == &quot;(&quot;:
+            depth += 1
+            current_group += char
+        elif char == &quot;)&quot;:
+            depth -= 1
+            current_group += char
+            if depth == 0:
+                result.append(current_group)
+                current_group = &quot;&quot;
+
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (176 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+The problem requires separating groups of nested parentheses from a given string, ignoring spaces. We can achieve this by iterating through the string, tracking the depth of nesting, and collecting groups when we encounter a closing parenthesis that matches the current depth.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def separate_paren_groups(paren_string: str) -&gt; List[str]:
+    paren_string = paren_string.replace(&quot; &quot;, &quot;&quot;)  # Remove spaces
+    result = []
+    depth = 0
+    current_group = &quot;&quot;
+
+    for char in paren_string:
+        if char == &quot;(&quot;:
+            depth += 1
+            current_group += char
+        elif char == &quot;)&quot;:
+            depth -= 1
+            current_group += char
+            if depth == 0:
+                result.append(current_group)
+                current_group = &quot;&quot;
+
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_03_10_none">
+<h1>Задача 3/15: HumanEval/10</h1>
+<ul>
+<li>функция: <strong><code>make_palindrome</code></strong></li>
+<li>категория: <strong>Обе не решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>тест check() провален: AssertionError</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>58</td>
+<td>329</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Ни одна модель не справилась: база — тест check() провален: AssertionError, дообученная — тест check() провален: AssertionError.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def is_palindrome(string: str) -&gt; bool:
+    &quot;&quot;&quot; Test if given string is a palindrome &quot;&quot;&quot;
+    return string == string[::-1]
+
+
+def make_palindrome(string: str) -&gt; str:
+    &quot;&quot;&quot; Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    &gt;&gt;&gt; make_palindrome('')
+    ''
+    &gt;&gt;&gt; make_palindrome('cat')
+    'catac'
+    &gt;&gt;&gt; make_palindrome('cata')
+    'catac'
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 58 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 7.388 с, проверка 0.488 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def make_palindrome(string: str) -&gt; str:
+    for i in range(len(string), 0, -1):
+        if string[:i] == string[:i][::-1]:
+            return string + string[i-1::-1]
+    return &quot;&quot;
+</code></pre>
+<details><summary>Полный сырой ответ модели (58 токенов)</summary>
+
+
+<pre><code>```python
+def make_palindrome(string: str) -&gt; str:
+    for i in range(len(string), 0, -1):
+        if string[:i] == string[:i][::-1]:
+            return string + string[i-1::-1]
+    return &quot;&quot;
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 329 · извлечение: answer_tag_markdown · think: 416 симв. · truncated: False</li>
+<li>Время: генерация 56.331 с, проверка 0.304 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def is_palindrome(string: str) -&gt; bool:
+    &quot;&quot;&quot; Test if given string is a palindrome &quot;&quot;&quot;
+    return string == string[::-1]
+
+def make_palindrome(string: str) -&gt; str:
+    &quot;&quot;&quot; Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    &gt;&gt;&gt; make_palindrome('')
+    ''
+    &gt;&gt;&gt; make_palindrome('cat')
+    'catac'
+    &gt;&gt;&gt; make_palindrome('cata')
+    'catac'
+    &quot;&quot;&quot;
+    for i in range(len(string), 0, -1):
+        if is_palindrome(string[:i]):
+            return string + string[i-1::-1]
+    return string
+
+# Example usage
+print(make_palindrome(&quot;&quot;))  # Output: &quot;&quot;
+print(make_palindrome(&quot;cat&quot;))  # Output: &quot;catac&quot;
+print(make_palindrome(&quot;cata&quot;))  # Output: &quot;catac&quot;
+</code></pre>
+<details><summary>Полный сырой ответ модели (329 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to create two functions: `is_palindrome` to check if a given string is a palindrome and `make_palindrome` to find the shortest palindrome that starts with a given string. The `make_palindrome` function will use the `is_palindrome` function to find the longest palindromic suffix and then append the reverse of the prefix that comes before this suffix to the end of the original string.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def is_palindrome(string: str) -&gt; bool:
+    &quot;&quot;&quot; Test if given string is a palindrome &quot;&quot;&quot;
+    return string == string[::-1]
+
+def make_palindrome(string: str) -&gt; str:
+    &quot;&quot;&quot; Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    &gt;&gt;&gt; make_palindrome('')
+    ''
+    &gt;&gt;&gt; make_palindrome('cat')
+    'catac'
+    &gt;&gt;&gt; make_palindrome('cata')
+    'catac'
+    &quot;&quot;&quot;
+    for i in range(len(string), 0, -1):
+        if is_palindrome(string[:i]):
+            return string + string[i-1::-1]
+    return string
+
+# Example usage
+print(make_palindrome(&quot;&quot;))  # Output: &quot;&quot;
+print(make_palindrome(&quot;cat&quot;))  # Output: &quot;catac&quot;
+print(make_palindrome(&quot;cata&quot;))  # Output: &quot;catac&quot;
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_04_100_only_base">
+<h1>Задача 4/15: HumanEval/100</h1>
+<ul>
+<li>функция: <strong><code>make_a_pile</code></strong></li>
+<li>категория: <strong>База решила -&gt; дообученная НЕ решила</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>код упал при выполнении:</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>27</td>
+<td>170</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Откат после дообучения: база дала верное решение, дообученная модель — код упал при выполнении: .</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def make_a_pile(n):
+    &quot;&quot;&quot;
+    Given a positive integer n, you have to make a pile of n levels of stones.
+    The first level has n stones.
+    The number of stones in the next level is:
+        - the next odd number if n is odd.
+        - the next even number if n is even.
+    Return the number of stones in each level in a list, where element at index
+    i represents the number of stones in the level (i+1).
+
+    Examples:
+    &gt;&gt;&gt; make_a_pile(3)
+    [3, 5, 7]
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 27 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 4.305 с, проверка 0.284 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def make_a_pile(n):
+    return [n + 2 * i for i in range(n)]
+</code></pre>
+<details><summary>Полный сырой ответ модели (27 токенов)</summary>
+
+
+<pre><code>```python
+def make_a_pile(n):
+    return [n + 2 * i for i in range(n)]
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — код упал при выполнении: </li>
+<li>Токенов: 170 · извлечение: answer_tag_markdown · think: 377 симв. · truncated: False</li>
+<li>Время: генерация 29.35 с, проверка 8.182 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def make_a_pile(n):
+    result = []
+    current_stones = n
+    while current_stones &gt; 0:
+        result.append(current_stones)
+        if current_stones % 2 == 0:
+            current_stones += 1
+        else:
+            current_stones += 2
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (170 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to create a list where each element represents the number of stones in each level of the pile. We start with the given number of stones and then generate the next level based on whether the current number of stones is odd or even. If it's odd, the next level will be the next odd number; if it's even, the next level will be the next even number.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def make_a_pile(n):
+    result = []
+    current_stones = n
+    while current_stones &gt; 0:
+        result.append(current_stones)
+        if current_stones % 2 == 0:
+            current_stones += 1
+        else:
+            current_stones += 2
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_05_101_none">
+<h1>Задача 5/15: HumanEval/101</h1>
+<ul>
+<li>функция: <strong><code>words_string</code></strong></li>
+<li>категория: <strong>Обе не решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>тест check() провален: AssertionError</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>24</td>
+<td>164</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Ни одна модель не справилась: база — тест check() провален: AssertionError, дообученная — тест check() провален: AssertionError.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def words_string(s):
+    &quot;&quot;&quot;
+    You will be given a string of words separated by commas or spaces. Your task is
+    to split the string into words and return an array of the words.
+
+    For example:
+    words_string(&quot;Hi, my name is John&quot;) == [&quot;Hi&quot;, &quot;my&quot;, &quot;name&quot;, &quot;is&quot;, &quot;John&quot;]
+    words_string(&quot;One, two, three, four, five, six&quot;) == [&quot;One&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;, &quot;five&quot;, &quot;six&quot;]
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 24 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 3.973 с, проверка 0.273 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def words_string(s):
+    return s.split(', ') if ',' in s else s.split()
+</code></pre>
+<details><summary>Полный сырой ответ модели (24 токенов)</summary>
+
+
+<pre><code>```python
+def words_string(s):
+    return s.split(', ') if ',' in s else s.split()
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 164 · извлечение: answer_tag_markdown · think: 157 симв. · truncated: False</li>
+<li>Время: генерация 29.01 с, проверка 0.302 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def words_string(s):
+    &quot;&quot;&quot;
+    You will be given a string of words separated by commas or spaces. Your task is
+    to split the string into words and return an array of the words.
+
+    For example:
+    words_string(&quot;Hi, my name is John&quot;) == [&quot;Hi&quot;, &quot;my&quot;, &quot;name&quot;, &quot;is&quot;, &quot;John&quot;]
+    words_string(&quot;One, two, three, four, five, six&quot;) == [&quot;One&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;, &quot;five&quot;, &quot;six&quot;]
+    &quot;&quot;&quot;
+    return s.split()
+</code></pre>
+<details><summary>Полный сырой ответ модели (164 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+The task requires splitting a string of words separated by commas or spaces into individual words. We can use the `split()` method in Python to achieve this.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def words_string(s):
+    &quot;&quot;&quot;
+    You will be given a string of words separated by commas or spaces. Your task is
+    to split the string into words and return an array of the words.
+
+    For example:
+    words_string(&quot;Hi, my name is John&quot;) == [&quot;Hi&quot;, &quot;my&quot;, &quot;name&quot;, &quot;is&quot;, &quot;John&quot;]
+    words_string(&quot;One, two, three, four, five, six&quot;) == [&quot;One&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;, &quot;five&quot;, &quot;six&quot;]
+    &quot;&quot;&quot;
+    return s.split()
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_06_102_only_final">
+<h1>Задача 6/15: HumanEval/102</h1>
+<ul>
+<li>функция: <strong><code>choose_num</code></strong></li>
+<li>категория: <strong>База НЕ решила -&gt; дообученная РЕШИЛА</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>43</td>
+<td>132</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Прямой эффект дообучения: база не справилась (тест check() провален: AssertionError), дообученная модель — все тесты пройдены.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def choose_num(x, y):
+    &quot;&quot;&quot;This function takes two positive numbers x and y and returns the
+    biggest even integer number that is in the range [x, y] inclusive. If 
+    there's no such number, then the function should return -1.
+
+    For example:
+    choose_num(12, 15) = 14
+    choose_num(13, 12) = -1
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 43 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 5.549 с, проверка 0.289 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def choose_num(x, y):
+    if x % 2 != 0:
+        x += 1
+    if x &gt; y:
+        return -1
+    return x
+</code></pre>
+<details><summary>Полный сырой ответ модели (43 токенов)</summary>
+
+
+<pre><code>```python
+def choose_num(x, y):
+    if x % 2 != 0:
+        x += 1
+    if x &gt; y:
+        return -1
+    return x
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 132 · извлечение: answer_tag_markdown · think: 241 симв. · truncated: False</li>
+<li>Время: генерация 23.18 с, проверка 0.294 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def choose_num(x, y):
+    if x % 2 != 0:
+        x += 1
+    for i in range(y, x-1, -1):
+        if i % 2 == 0:
+            return i
+    return -1
+</code></pre>
+<details><summary>Полный сырой ответ модели (132 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through the range from `x` to `y` (inclusive) and check for the largest even number. We can do this by starting from `y` and decrementing until we find an even number or reach the start of the range.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def choose_num(x, y):
+    if x % 2 != 0:
+        x += 1
+    for i in range(y, x-1, -1):
+        if i % 2 == 0:
+            return i
+    return -1
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_07_103_none">
+<h1>Задача 7/15: HumanEval/103</h1>
+<ul>
+<li>функция: <strong><code>rounded_avg</code></strong></li>
+<li>категория: <strong>Обе не решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>тест check() провален: AssertionError</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>43</td>
+<td>132</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Ни одна модель не справилась: база — тест check() провален: AssertionError, дообученная — тест check() провален: AssertionError.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def rounded_avg(n, m):
+    &quot;&quot;&quot;You are given two positive integers n and m, and your task is to compute the
+    average of the integers from n through m (including n and m). 
+    Round the answer to the nearest integer and convert that to binary.
+    If n is greater than m, return -1.
+    Example:
+    rounded_avg(1, 5) =&gt; &quot;0b11&quot;
+    rounded_avg(7, 5) =&gt; -1
+    rounded_avg(10, 20) =&gt; &quot;0b1111&quot;
+    rounded_avg(20, 33) =&gt; &quot;0b11010&quot;
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 43 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 5.875 с, проверка 0.283 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def rounded_avg(n, m):
+    if n &gt; m:
+        return -1
+    avg = round((n + m) / 2)
+    return bin(avg)[2:]
+</code></pre>
+<details><summary>Полный сырой ответ модели (43 токенов)</summary>
+
+
+<pre><code>```python
+def rounded_avg(n, m):
+    if n &gt; m:
+        return -1
+    avg = round((n + m) / 2)
+    return bin(avg)[2:]
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 132 · извлечение: answer_tag_markdown · think: 303 симв. · truncated: False</li>
+<li>Время: генерация 24.88 с, проверка 0.312 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def rounded_avg(n, m):
+    if n &gt; m:
+        return -1
+    avg = round((n + m) / 2)
+    return bin(avg)[2:]
+</code></pre>
+<details><summary>Полный сырой ответ модели (132 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to follow these steps:
+1. Check if `n` is greater than `m`. If true, return -1.
+2. Calculate the average of the integers from `n` to `m`.
+3. Round the average to the nearest integer.
+4. Convert the rounded integer to its binary representation.
+5. Return the binary string.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def rounded_avg(n, m):
+    if n &gt; m:
+        return -1
+    avg = round((n + m) / 2)
+    return bin(avg)[2:]
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_08_104_only_final">
+<h1>Задача 8/15: HumanEval/104</h1>
+<ul>
+<li>функция: <strong><code>unique_digits</code></strong></li>
+<li>категория: <strong>База НЕ решила -&gt; дообученная РЕШИЛА</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>60</td>
+<td>146</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Прямой эффект дообучения: база не справилась (тест check() провален: AssertionError), дообученная модель — все тесты пройдены.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def unique_digits(x):
+    &quot;&quot;&quot;Given a list of positive integers x. return a sorted list of all 
+    elements that hasn't any even digit.
+
+    Note: Returned list should be sorted in increasing order.
+
+    For example:
+    &gt;&gt;&gt; unique_digits([15, 33, 1422, 1])
+    [1, 15, 33]
+    &gt;&gt;&gt; unique_digits([152, 323, 1422, 10])
+    []
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 60 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 7.233 с, проверка 0.279 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def unique_digits(x):
+    def has_even_digit(n):
+        while n &gt; 0:
+            if n % 2 == 0:
+                return True
+            n //= 10
+        return False
+
+    return sorted(set(filter(has_even_digit, x)))
+</code></pre>
+<details><summary>Полный сырой ответ модели (60 токенов)</summary>
+
+
+<pre><code>```python
+def unique_digits(x):
+    def has_even_digit(n):
+        while n &gt; 0:
+            if n % 2 == 0:
+                return True
+            n //= 10
+        return False
+
+    return sorted(set(filter(has_even_digit, x)))
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 146 · извлечение: answer_tag_markdown · think: 243 симв. · truncated: False</li>
+<li>Время: генерация 25.51 с, проверка 0.275 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def unique_digits(x):
+    def has_even_digit(n):
+        while n &gt; 0:
+            digit = n % 10
+            if digit % 2 == 0:
+                return True
+            n //= 10
+        return False
+
+    result = [num for num in x if not has_even_digit(num)]
+    result.sort()
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (146 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through each number in the input list, check if it contains any even digits, and then collect those numbers that do not have any even digits into a new list. We will sort this list before returning it.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def unique_digits(x):
+    def has_even_digit(n):
+        while n &gt; 0:
+            digit = n % 10
+            if digit % 2 == 0:
+                return True
+            n //= 10
+        return False
+
+    result = [num for num in x if not has_even_digit(num)]
+    result.sort()
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_09_105_both">
+<h1>Задача 9/15: HumanEval/105</h1>
+<ul>
+<li>функция: <strong><code>by_length</code></strong></li>
+<li>категория: <strong>Обе модели решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>145</td>
+<td>284</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Обе модели дали верное решение (оба check() прошли).</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def by_length(arr):
+    &quot;&quot;&quot;
+    Given an array of integers, sort the integers that are between 1 and 9 inclusive,
+    reverse the resulting array, and then replace each digit by its corresponding name from
+    &quot;One&quot;, &quot;Two&quot;, &quot;Three&quot;, &quot;Four&quot;, &quot;Five&quot;, &quot;Six&quot;, &quot;Seven&quot;, &quot;Eight&quot;, &quot;Nine&quot;.
+
+    For example:
+      arr = [2, 1, 1, 4, 5, 8, 2, 3]   
+            -&gt; sort arr -&gt; [1, 1, 2, 2, 3, 4, 5, 8] 
+            -&gt; reverse arr -&gt; [8, 5, 4, 3, 2, 2, 1, 1]
+      return [&quot;Eight&quot;, &quot;Five&quot;, &quot;Four&quot;, &quot;Three&quot;, &quot;Two&quot;, &quot;Two&quot;, &quot;One&quot;, &quot;One&quot;]
+
+      If the array is empty, return an empty array:
+      arr = []
+      return []
+
+      If the array has any strange number ignore it:
+      arr = [1, -1 , 55] 
+            -&gt; sort arr -&gt; [-1, 1, 55]
+            -&gt; reverse arr -&gt; [55, 1, -1]
+      return = ['One']
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 145 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 16.636 с, проверка 0.319 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def by_length(arr):
+    def num_to_word(n):
+        return {
+            1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five',
+            6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'
+        }.get(n, '')
+
+    # Filter and sort the array
+    filtered_sorted_arr = sorted([num for num in arr if 1 &lt;= num &lt;= 9], reverse=True)
+
+    # Convert numbers to words
+    word_arr = [num_to_word(num) for num in filtered_sorted_arr]
+
+    return word_arr
+</code></pre>
+<details><summary>Полный сырой ответ модели (145 токенов)</summary>
+
+
+<pre><code>```python
+def by_length(arr):
+    def num_to_word(n):
+        return {
+            1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five',
+            6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'
+        }.get(n, '')
+
+    # Filter and sort the array
+    filtered_sorted_arr = sorted([num for num in arr if 1 &lt;= num &lt;= 9], reverse=True)
+
+    # Convert numbers to words
+    word_arr = [num_to_word(num) for num in filtered_sorted_arr]
+
+    return word_arr
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 284 · извлечение: answer_tag_markdown · think: 327 симв. · truncated: False</li>
+<li>Время: генерация 48.84 с, проверка 0.276 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def by_length(arr):
+    if not arr:
+        return []
+
+    # Step 1: Filter out numbers outside the range 1-9
+    filtered_arr = [num for num in arr if 1 &lt;= num &lt;= 9]
+
+    # Step 2: Sort the remaining numbers in ascending order
+    sorted_arr = sorted(filtered_arr)
+
+    # Step 3: Reverse the sorted list
+    reversed_arr = sorted_arr[::-1]
+
+    # Step 4: Replace each number with its corresponding name
+    name_map = {
+        1: 'One',
+        2: 'Two',
+        3: 'Three',
+        4: 'Four',
+        5: 'Five',
+        6: 'Six',
+        7: 'Seven',
+        8: 'Eight',
+        9: 'Nine'
+    }
+    result = [name_map[num] for num in reversed_arr]
+
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (284 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to follow these steps:
+1. Filter out numbers outside the range 1-9.
+2. Sort the remaining numbers in ascending order.
+3. Reverse the sorted list.
+4. Replace each number with its corresponding name from the given list.
+5. Handle cases where the input array contains non-numeric values or is empty.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def by_length(arr):
+    if not arr:
+        return []
+
+    # Step 1: Filter out numbers outside the range 1-9
+    filtered_arr = [num for num in arr if 1 &lt;= num &lt;= 9]
+
+    # Step 2: Sort the remaining numbers in ascending order
+    sorted_arr = sorted(filtered_arr)
+
+    # Step 3: Reverse the sorted list
+    reversed_arr = sorted_arr[::-1]
+
+    # Step 4: Replace each number with its corresponding name
+    name_map = {
+        1: 'One',
+        2: 'Two',
+        3: 'Three',
+        4: 'Four',
+        5: 'Five',
+        6: 'Six',
+        7: 'Seven',
+        8: 'Eight',
+        9: 'Nine'
+    }
+    result = [name_map[num] for num in reversed_arr]
+
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_10_107_both">
+<h1>Задача 10/15: HumanEval/107</h1>
+<ul>
+<li>функция: <strong><code>even_odd_palindrome</code></strong></li>
+<li>категория: <strong>Обе модели решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>101</td>
+<td>192</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Обе модели дали верное решение (оба check() прошли).</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def even_odd_palindrome(n):
+    &quot;&quot;&quot;
+    Given a positive integer n, return a tuple that has the number of even and odd
+    integer palindromes that fall within the range(1, n), inclusive.
+
+    Example 1:
+
+        Input: 3
+        Output: (1, 2)
+        Explanation:
+        Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.
+
+    Example 2:
+
+        Input: 12
+        Output: (4, 6)
+        Explanation:
+        Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.
+
+    Note:
+        1. 1 &lt;= n &lt;= 10^3
+        2. returned tuple has the number of even and odd integer palindromes respectively.
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 101 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 12.262 с, проверка 0.282 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def even_odd_palindrome(n):
+    def is_palindrome(num):
+        return str(num) == str(num)[::-1]
+
+    even_count = 0
+    odd_count = 0
+
+    for i in range(1, n + 1):
+        if is_palindrome(i):
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+
+    return (even_count, odd_count)
+</code></pre>
+<details><summary>Полный сырой ответ модели (101 токенов)</summary>
+
+
+<pre><code>```python
+def even_odd_palindrome(n):
+    def is_palindrome(num):
+        return str(num) == str(num)[::-1]
+
+    even_count = 0
+    odd_count = 0
+
+    for i in range(1, n + 1):
+        if is_palindrome(i):
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+
+    return (even_count, odd_count)
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 192 · извлечение: answer_tag_markdown · think: 339 симв. · truncated: False</li>
+<li>Время: генерация 33.822 с, проверка 0.294 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def even_odd_palindrome(n):
+    def is_palindrome(num):
+        return str(num) == str(num)[::-1]
+
+    even_count = 0
+    odd_count = 0
+
+    for i in range(1, n + 1):
+        if is_palindrome(i):
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+
+    return (even_count, odd_count)
+</code></pre>
+<details><summary>Полный сырой ответ модели (192 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+The problem requires counting even and odd integer palindromes within a given range [1, n]. To achieve this, we can iterate through each number in the range, check if it's a palindrome, and then determine its parity (even or odd). We'll use a helper function to check for palindromes and another function to count even and odd palindromes.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def even_odd_palindrome(n):
+    def is_palindrome(num):
+        return str(num) == str(num)[::-1]
+
+    even_count = 0
+    odd_count = 0
+
+    for i in range(1, n + 1):
+        if is_palindrome(i):
+            if i % 2 == 0:
+                even_count += 1
+            else:
+                odd_count += 1
+
+    return (even_count, odd_count)
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_11_11_both">
+<h1>Задача 11/15: HumanEval/11</h1>
+<ul>
+<li>функция: <strong><code>string_xor</code></strong></li>
+<li>категория: <strong>Обе модели решили</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>46</td>
+<td>143</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Обе модели дали верное решение (оба check() прошли).</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">from typing import List
+
+
+def string_xor(a: str, b: str) -&gt; str:
+    &quot;&quot;&quot; Input are two strings a and b consisting only of 1s and 0s.
+    Perform binary XOR on these inputs and return result also as a string.
+    &gt;&gt;&gt; string_xor('010', '110')
+    '100'
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 46 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 5.848 с, проверка 0.294 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">from typing import List
+
+def string_xor(a: str, b: str) -&gt; str:
+    return ''.join(str(int(x) ^ int(y)) for x, y in zip(a, b))
+</code></pre>
+<details><summary>Полный сырой ответ модели (46 токенов)</summary>
+
+
+<pre><code>```python
+from typing import List
+
+def string_xor(a: str, b: str) -&gt; str:
+    return ''.join(str(int(x) ^ int(y)) for x, y in zip(a, b))
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 143 · извлечение: answer_tag_markdown · think: 354 симв. · truncated: False</li>
+<li>Время: генерация 27.033 с, проверка 0.297 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def string_xor(a: str, b: str) -&gt; str:
+    result = &quot;&quot;
+    for i in range(len(a)):
+        if a[i] == b[i]:
+            result += &quot;0&quot;
+        else:
+            result += &quot;1&quot;
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (143 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+The XOR operation between two binary strings is performed by comparing each bit of the first string with the corresponding bit of the second string. If the bits are different, the result is 1; if they are the same, the result is 0. This can be achieved by iterating through both strings simultaneously and applying the XOR operation to each pair of bits.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def string_xor(a: str, b: str) -&gt; str:
+    result = &quot;&quot;
+    for i in range(len(a)):
+        if a[i] == b[i]:
+            result += &quot;0&quot;
+        else:
+            result += &quot;1&quot;
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_12_111_only_base">
+<h1>Задача 12/15: HumanEval/111</h1>
+<ul>
+<li>функция: <strong><code>histogram</code></strong></li>
+<li>категория: <strong>База решила -&gt; дообученная НЕ решила</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>тест check() провален: AssertionError: This prints if this assert fails 1 (good for debugging!)</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>55</td>
+<td>181</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Откат после дообучения: база дала верное решение, дообученная модель — тест check() провален: AssertionError: This prints if this assert fails 1 (good for debugging!).</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def histogram(test):
+    &quot;&quot;&quot;Given a string representing a space separated lowercase letters, return a dictionary
+    of the letter with the most repetition and containing the corresponding count.
+    If several letters have the same occurrence, return all of them.
+
+    Example:
+    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}
+    histogram('a b b a') == {'a': 2, 'b': 2}
+    histogram('a b c a b') == {'a': 2, 'b': 2}
+    histogram('b b b b a') == {'b': 4}
+    histogram('') == {}
+
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 55 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 6.988 с, проверка 0.305 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def histogram(test):
+    from collections import Counter
+    counts = Counter(test.split())
+    max_count = max(counts.values(), default=0)
+    return {letter: count for letter, count in counts.items() if count == max_count}
+</code></pre>
+<details><summary>Полный сырой ответ модели (55 токенов)</summary>
+
+
+<pre><code>```python
+def histogram(test):
+    from collections import Counter
+    counts = Counter(test.split())
+    max_count = max(counts.values(), default=0)
+    return {letter: count for letter, count in counts.items() if count == max_count}
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError: This prints if this assert fails 1 (good for debugging!)</li>
+<li>Токенов: 181 · извлечение: answer_tag_markdown · think: 304 симв. · truncated: False</li>
+<li>Время: генерация 31.654 с, проверка 0.279 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def histogram(test):
+    if test == '':
+        return {}
+
+    char_count = {}
+    max_count = 0
+
+    for char in test:
+        if char in char_count:
+            char_count[char] += 1
+        else:
+            char_count[char] = 1
+
+        if char_count[char] &gt; max_count:
+            max_count = char_count[char]
+
+    result = {char: count for char, count in char_count.items() if count == max_count}
+    return result
+</code></pre>
+<details><summary>Полный сырой ответ модели (181 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through each character in the input string, count its occurrences, and keep track of the maximum occurrence. We can use a dictionary to store the counts for each character. If two characters have the same maximum occurrence, we should include both in the result.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def histogram(test):
+    if test == '':
+        return {}
+
+    char_count = {}
+    max_count = 0
+
+    for char in test:
+        if char in char_count:
+            char_count[char] += 1
+        else:
+            char_count[char] = 1
+
+        if char_count[char] &gt; max_count:
+            max_count = char_count[char]
+
+    result = {char: count for char, count in char_count.items() if count == max_count}
+    return result
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_13_117_only_final">
+<h1>Задача 13/15: HumanEval/117</h1>
+<ul>
+<li>функция: <strong><code>select_words</code></strong></li>
+<li>категория: <strong>База НЕ решила -&gt; дообученная РЕШИЛА</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError: First test error: ['Mary', 'lamb']</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>46</td>
+<td>181</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Прямой эффект дообучения: база не справилась (тест check() провален: AssertionError: First test error: ['Mary', 'lamb']), дообученная модель — все тесты пройдены.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def select_words(s, n):
+    &quot;&quot;&quot;Given a string s and a natural number n, you have been tasked to implement 
+    a function that returns a list of all words from string s that contain exactly 
+    n consonants, in order these words appear in the string s.
+    If the string s is empty then the function should return an empty list.
+    Note: you may assume the input string contains only letters and spaces.
+    Examples:
+    select_words(&quot;Mary had a little lamb&quot;, 4) ==&gt; [&quot;little&quot;]
+    select_words(&quot;Mary had a little lamb&quot;, 3) ==&gt; [&quot;Mary&quot;, &quot;lamb&quot;]
+    select_words(&quot;simple white space&quot;, 2) ==&gt; []
+    select_words(&quot;Hello world&quot;, 4) ==&gt; [&quot;world&quot;]
+    select_words(&quot;Uncle sam&quot;, 3) ==&gt; [&quot;Uncle&quot;]
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError: First test error: ['Mary', 'lamb']</li>
+<li>Токенов: 46 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 6.168 с, проверка 0.309 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def select_words(s, n):
+    import re
+    words = re.findall(r'\b\w+\b', s)
+    return [word for word in words if len(word) == n]
+</code></pre>
+<details><summary>Полный сырой ответ модели (46 токенов)</summary>
+
+
+<pre><code>```python
+def select_words(s, n):
+    import re
+    words = re.findall(r'\b\w+\b', s)
+    return [word for word in words if len(word) == n]
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 181 · извлечение: answer_tag_markdown · think: 333 симв. · truncated: False</li>
+<li>Время: генерация 32.471 с, проверка 0.28 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def is_consonant(char):
+    vowels = 'aeiouAEIOU'
+    return char.isalpha() and char not in vowels
+
+def select_words(s, n):
+    words = s.split()
+    selected_words = []
+    for word in words:
+        consonant_count = sum(is_consonant(c) for c in word)
+        if consonant_count == n:
+            selected_words.append(word)
+    return selected_words
+</code></pre>
+<details><summary>Полный сырой ответ модели (181 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through each word in the given string `s` and count the number of consonants it contains. We will then check if this count matches the given natural number `n`. If it does, we will include the word in our result list. We will use a helper function to determine if a character is a consonant.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def is_consonant(char):
+    vowels = 'aeiouAEIOU'
+    return char.isalpha() and char not in vowels
+
+def select_words(s, n):
+    words = s.split()
+    selected_words = []
+    for word in words:
+        consonant_count = sum(is_consonant(c) for c in word)
+        if consonant_count == n:
+            selected_words.append(word)
+    return selected_words
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_14_118_only_final">
+<h1>Задача 14/15: HumanEval/118</h1>
+<ul>
+<li>функция: <strong><code>get_closest_vowel</code></strong></li>
+<li>категория: <strong>База НЕ решила -&gt; дообученная РЕШИЛА</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>❌ НЕ решено</td>
+<td>✅ РЕШЕНО</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>тест check() провален: AssertionError</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>67</td>
+<td>173</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Прямой эффект дообучения: база не справилась (тест check() провален: AssertionError), дообученная модель — все тесты пройдены.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def get_closest_vowel(word):
+    &quot;&quot;&quot;You are given a word. Your task is to find the closest vowel that stands between 
+    two consonants from the right side of the word (case sensitive).
+
+    Vowels in the beginning and ending doesn't count. Return empty string if you didn't
+    find any vowel met the above condition. 
+
+    You may assume that the given string contains English letter only.
+
+    Example:
+    get_closest_vowel(&quot;yogurt&quot;) ==&gt; &quot;u&quot;
+    get_closest_vowel(&quot;FULL&quot;) ==&gt; &quot;U&quot;
+    get_closest_vowel(&quot;quick&quot;) ==&gt; &quot;&quot;
+    get_closest_vowel(&quot;ab&quot;) ==&gt; &quot;&quot;
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 67 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 8.161 с, проверка 0.284 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def get_closest_vowel(word):
+    vowels = 'aeiouAEIOU'
+    for i in range(len(word) - 2, -1, -1):
+        if word[i] not in vowels and word[i + 1] in vowels:
+            return word[i]
+    return ''
+</code></pre>
+<details><summary>Полный сырой ответ модели (67 токенов)</summary>
+
+
+<pre><code>```python
+def get_closest_vowel(word):
+    vowels = 'aeiouAEIOU'
+    for i in range(len(word) - 2, -1, -1):
+        if word[i] not in vowels and word[i + 1] in vowels:
+            return word[i]
+    return ''
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 173 · извлечение: answer_tag_markdown · think: 403 симв. · truncated: False</li>
+<li>Время: генерация 29.998 с, проверка 0.272 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def get_closest_vowel(word):
+    vowels = 'aeiouAEIOU'
+    for i in range(len(word) - 2, 0, -1):
+        if word[i] in vowels and word[i-1] not in vowels and word[i+1] not in vowels:
+            return word[i]
+    return ''
+</code></pre>
+<details><summary>Полный сырой ответ модели (173 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+The goal is to find the closest vowel that stands between two consonants from the right side of the word. We need to consider vowels at the beginning and end of the word, so we exclude them. We iterate through the word from the second last character to the first character, checking for vowels that are between two consonants. If we find such a vowel, we return it; otherwise, we return an empty string.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def get_closest_vowel(word):
+    vowels = 'aeiouAEIOU'
+    for i in range(len(word) - 2, 0, -1):
+        if word[i] in vowels and word[i-1] not in vowels and word[i+1] not in vowels:
+            return word[i]
+    return ''
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+<hr>
+<section id="task_15_121_only_base">
+<h1>Задача 15/15: HumanEval/121</h1>
+<ul>
+<li>функция: <strong><code>solution</code></strong></li>
+<li>категория: <strong>База решила -&gt; дообученная НЕ решила</strong></li>
+</ul>
+<h2>Вердикт</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>База (plain)</th>
+<th>Дообученная (think)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Итог</td>
+<td>✅ РЕШЕНО</td>
+<td>❌ НЕ решено</td>
+</tr>
+<tr>
+<td>Причина (если провал)</td>
+<td>—</td>
+<td>тест check() провален: AssertionError</td>
+</tr>
+<tr>
+<td>Токенов</td>
+<td>38</td>
+<td>199</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Вывод:</strong> Откат после дообучения: база дала верное решение, дообученная модель — тест check() провален: AssertionError.</p>
+<hr>
+<h2>Промпт задачи (заголовок функции с docstring, одинаковый для обеих моделей)</h2>
+<pre><code class="language-python">def solution(lst):
+    &quot;&quot;&quot;Given a non-empty list of integers, return the sum of all of the odd elements that are in even positions.
+
+
+    Examples
+    solution([5, 8, 7, 1]) ==&gt; 12
+    solution([3, 3, 3, 3, 3]) ==&gt; 9
+    solution([30, 13, 24, 321]) ==&gt;0
+    &quot;&quot;&quot;
+</code></pre>
+<h2>Ответы моделей</h2>
+<h3>БАЗОВАЯ модель (Qwen2.5-Coder-1.5B-Instruct, plain-режим без think)</h3>
+<ul>
+<li><strong>Итог:</strong> ✅ <strong>РЕШЕНО</strong> — все тесты check() пройдены</li>
+<li>Токенов: 38 · извлечение: markdown_block_first · think: 0 симв. · truncated: False</li>
+<li>Время: генерация 5.053 с, проверка 0.274 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def solution(lst):
+    return sum(x for i, x in enumerate(lst) if i % 2 == 0 and x % 2 != 0)
+</code></pre>
+<details><summary>Полный сырой ответ модели (38 токенов)</summary>
+
+
+<pre><code>```python
+def solution(lst):
+    return sum(x for i, x in enumerate(lst) if i % 2 == 0 and x % 2 != 0)
+```
+</code></pre>
+
+
+</details>
+
+<hr>
+<h3>ДООБУЧЕННАЯ модель (grpo_v4.2-1 final, think-режим)</h3>
+<ul>
+<li><strong>Итог:</strong> ❌ <strong>НЕ решено</strong> — тест check() провален: AssertionError</li>
+<li>Токенов: 199 · извлечение: answer_tag_markdown · think: 540 симв. · truncated: False</li>
+<li>Время: генерация 34.429 с, проверка 0.29 с</li>
+</ul>
+<p><strong>Извлечённый код (то, что реально проверил sandbox):</strong></p>
+<pre><code class="language-python">def solution(lst):
+    sum = 0
+    for i in range(0, len(lst)-1, 2):
+        if lst[i] % 2 != 0:
+            sum += lst[i]
+    return sum
+</code></pre>
+<details><summary>Полный сырой ответ модели (199 токенов)</summary>
+
+
+<pre><code>&lt;think&gt;
+To solve this problem, we need to iterate through the given list and check if each element at an even index is odd. If it is, we add it to the sum. We start by initializing a variable `sum` to zero. Then, we loop through the list with indices starting from 0 (the first element) up to the second-to-last element (since we only consider even indices). For each element at an even index, we check if it is odd using the condition `lst[i] % 2 != 0`. If the condition is true, we add the element to `sum`. Finally, we return the value of `sum`.
+&lt;/think&gt;
+&lt;answer&gt;
+```python
+def solution(lst):
+    sum = 0
+    for i in range(0, len(lst)-1, 2):
+        if lst[i] % 2 != 0:
+            sum += lst[i]
+    return sum
+```
+&lt;/answer&gt;
+</code></pre>
+
+
+</details>
+</section>
+</main>
+<footer class="tasknav">Сгенерировано из markdown-отчётов · 2026-12-05</footer>
+</body>
+</html>

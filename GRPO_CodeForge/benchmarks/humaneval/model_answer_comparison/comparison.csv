@@ -1,0 +1,16 @@
+num,task_id,category,base_passed,base_exec_status,base_tokens,final_passed,final_exec_status,final_tokens
+1,HumanEval/0,only_base,РЕШЕНО,passed,68,нет,assertion_failed,110
+2,HumanEval/1,both,РЕШЕНО,passed,108,РЕШЕНО,passed,176
+3,HumanEval/10,none,нет,assertion_failed,58,нет,assertion_failed,329
+4,HumanEval/100,only_base,РЕШЕНО,passed,27,нет,runtime_error,170
+5,HumanEval/101,none,нет,assertion_failed,24,нет,assertion_failed,164
+6,HumanEval/102,only_final,нет,assertion_failed,43,РЕШЕНО,passed,132
+7,HumanEval/103,none,нет,assertion_failed,43,нет,assertion_failed,132
+8,HumanEval/104,only_final,нет,assertion_failed,60,РЕШЕНО,passed,146
+9,HumanEval/105,both,РЕШЕНО,passed,145,РЕШЕНО,passed,284
+10,HumanEval/107,both,РЕШЕНО,passed,101,РЕШЕНО,passed,192
+11,HumanEval/11,both,РЕШЕНО,passed,46,РЕШЕНО,passed,143
+12,HumanEval/111,only_base,РЕШЕНО,passed,55,нет,assertion_failed,181
+13,HumanEval/117,only_final,нет,assertion_failed,46,РЕШЕНО,passed,181
+14,HumanEval/118,only_final,нет,assertion_failed,67,РЕШЕНО,passed,173
+15,HumanEval/121,only_base,РЕШЕНО,passed,38,нет,assertion_failed,199

@@ -1,0 +1,4 @@
+task_id,sample_idx,solved,exec_status,error_message,structure_ok,code_block_ok,clean_end_ok,syntax_valid,was_truncated,extraction_method,avg_cyclomatic_complexity,maintainability_index,sloc,generated_tokens,think_chars,generation_time_sec,execution_time_sec
+HumanEval/0,0,1,passed,,,,,1,0,markdown_block_first,4.0,70.84,7,68,0,8.871,0.337
+HumanEval/1,0,1,passed,,,,,1,0,markdown_block_first,5.0,60.15,16,108,0,11.774,0.303
+HumanEval/2,0,1,passed,,,,,1,0,markdown_block_first,1.0,88.56,2,22,0,3.509,0.288

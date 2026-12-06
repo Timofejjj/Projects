@@ -1,0 +1,9 @@
+task_id,sample_idx,solved,exec_status,error_message,structure_ok,code_block_ok,clean_end_ok,syntax_valid,was_truncated,extraction_method,avg_cyclomatic_complexity,maintainability_index,sloc,generated_tokens,think_chars,generation_time_sec,execution_time_sec
+HumanEval/0,0,0,syntax_error,"File ""/app/he_479378f2763449f0a91513a5cc5e3f25/check.py"", line 12
+    code block
+         ^^^^^
+SyntaxError: invalid syntax",,,,0,0,markdown_block_first,,,,8,0,3.324,0.434
+HumanEval/1,0,0,runtime_error,"Traceback (most recent call last):
+  File ""/app/he_f0dafc38b1d84a2ebb78d587702bbc52/check.py"", line 12, in <module>
+    code
+NameError: name 'code' is not defined",,,,1,0,markdown_block_first,1.0,100.0,1,7,0,2.38,0.325

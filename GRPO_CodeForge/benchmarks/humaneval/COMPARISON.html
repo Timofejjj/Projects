@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanEval: финальное сравнение base vs grpo_v4.2-1 final</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#57606a;--border:#d0d7de;--code-bg:#f6f8fa;--accent:#0969da}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--border:#30363d;--code-bg:#161b22;--accent:#58a6ff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header,nav,main,footer{max-width:1020px;margin:0 auto;padding-left:22px;padding-right:22px}
+header{padding-top:26px}
+main{padding-bottom:70px}
+nav{padding-top:4px;padding-bottom:4px}
+nav h2{font-size:.95em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:0;margin:.6em 0 .2em}
+nav ul{margin:.2em 0;padding-left:1.3em}
+h1,h2,h3{line-height:1.25}
+h1{font-size:1.7em;margin:.4em 0 .2em}
+.meta{color:var(--muted);margin:.2em 0 1em}
+h2{font-size:1.28em;margin:1.8em 0 .55em;padding-bottom:.25em;border-bottom:1px solid var(--border)}
+h3{font-size:1.08em;margin:1.3em 0 .45em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+table{border-collapse:collapse;margin:.8em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);white-space:nowrap}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;font-size:.88em;line-height:1.45}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace}
+p code,li code{background:var(--code-bg);padding:.12em .35em;border-radius:4px;font-size:.9em}
+details{border:1px solid var(--border);border-radius:8px;padding:6px 14px;margin:.9em 0}
+details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details[open]{padding-bottom:10px}
+blockquote{margin:.8em 0;padding:.2em 1em;border-left:4px solid var(--border);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+section{scroll-margin-top:12px}
+.tasknav{font-size:.9em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>HumanEval: финальное сравнение base vs grpo_v4.2-1 final</h1>
+<div class="meta">COMPARISON.md</div>
+</header>
+
+<main>
+<h1>HumanEval: финальное сравнение base vs grpo_v4.2-1 final</h1>
+<p>Дата прогонов: 04.12.2026. Протокол — официальный HumanEval (Chen et al., 2021):
+prompt + completion + test + <code>check(entry_point)</code>, Docker-sandbox <code>grpo_sandbox</code>,
+timeout 10 с на задачу, n=1, temperature 0.0, seed 42, max_new_tokens 1024.</p>
+<h2>Протокол прогонов</h2>
+<table>
+<thead>
+<tr>
+<th>Прогон</th>
+<th>Модель</th>
+<th>Режим</th>
+<th>Папка результатов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>final_think</td>
+<td>grpo_v4.2-1 final_adapter (LoRA + Qwen2.5-Coder-1.5B-Instruct, 4-bit)</td>
+<td><strong>think</strong> — промпт с ANSWER_FORMAT (теги <code>think</code> + <code>answer</code>), как при обучении</td>
+<td><code>results/grpo_v4.2-1_final_think_20261204_105256/</code></td>
+</tr>
+<tr>
+<td>base_plain</td>
+<td>Qwen2.5-Coder-1.5B-Instruct (без адаптера, 4-bit)</td>
+<td><strong>plain</strong> — обычный промпт без требования think-формата</td>
+<td><code>results/base_qwen2.5_coder_1.5b_plain_20261204_121918/</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Главные результаты (164 задачи, pass@1)</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>final_think (дообученная)</th>
+<th>base_plain (база)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pass@1</strong></td>
+<td><strong>62.2% (102/164)</strong></td>
+<td><strong>62.2% (102/164)</strong></td>
+</tr>
+<tr>
+<td>syntax_valid_rate</td>
+<td>100.0%</td>
+<td>98.2% (3 синтаксис-ошибки: HumanEval/98, /141, /145)</td>
+</tr>
+<tr>
+<td>code_extracted_rate</td>
+<td>100.0%</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>structure (think+answer)</td>
+<td>100.0%</td>
+<td>— (не применимо)</td>
+</tr>
+<tr>
+<td>truncation</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>runtime_error</td>
+<td>11</td>
+<td>5</td>
+</tr>
+<tr>
+<td>assertion_failed</td>
+<td>51</td>
+<td>54</td>
+</tr>
+<tr>
+<td>median генер. токенов</td>
+<td>163</td>
+<td>54</td>
+</tr>
+<tr>
+<td>суммарное время генерации</td>
+<td>5075 с</td>
+<td>1292 с</td>
+</tr>
+</tbody>
+</table>
+<h2>Пересечение решённых задач (пер-проblem)</h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Кол-во</th>
+<th>task_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обе решили</td>
+<td><strong>84</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Только дообученная</td>
+<td><strong>18</strong></td>
+<td>37, 49, 54, 81, 86, 87, 98, 102, 104, 117, 118, 119, 123, 125, 133, 135, 142, 157</td>
+</tr>
+<tr>
+<td>Только база</td>
+<td><strong>18</strong></td>
+<td>0, 16, 17, 20, 33, 36, 38, 41, 46, 57, 70, 84, 95, 100, 111, 121, 128, 151</td>
+</tr>
+<tr>
+<td>Обе не решили</td>
+<td><strong>44</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Итог: <strong>pass@1 совпал (62.2% = 62.2%), но на разных наборах задач</strong>.
+Чистый пересчёт: 102 решено каждой, при этом 18 задач решены только дообученной
+и ровно 18 — только базовой. Грубый «чистый прирост» на HumanEval — нулевой,
+обмен 18↔18.</p>
+<h2>Качество кода (radon, среди всех 164)</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>final_think</th>
+<th>base_plain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>avg SLOC (решившие)</td>
+<td>7.48</td>
+<td>5.72</td>
+</tr>
+<tr>
+<td>avg цикломатика (решившие)</td>
+<td>3.52</td>
+<td>3.21</td>
+</tr>
+<tr>
+<td>avg maintainability (решившие)</td>
+<td>79.6</td>
+<td>79.5</td>
+</tr>
+</tbody>
+</table>
+<h2>Ключевые наблюдения</h2>
+<ol>
+<li><strong>Формат-дисциплина — реальный эффект GRPO.</strong> Дообученная модель выдержала
+   think+answer-формат на <strong>100%</strong> задач (0 нарушений структуры, 0 truncation),
+   хотя формат в промпте — внешнее требование, а не свойство base. База, как и
+   ожидалось, отвечает чистым кодом (plain-режим).</li>
+<li><strong>Точность на HumanEval — без изменения.</strong> GRPO-дообучение на APPS-подобных
+   задачах не дало прироста pass@1 на чистом HumanEval: модель «поменялась»
+   (стало больше runtime_error: 11 против 5 у базы — рассуждающий режим даёт
+   длиннее/другие решения), но общий балл не вырос. Это честный результат:
+   эффект дообучения специфичен для распределения задач, на котором обучали.</li>
+<li><strong>Типичный «откат» (HumanEval/0).</strong> База: полный O(n²) перебор — решено.
+   Дообученная: «улучшила» до O(n) по соседним элементам — неверная интерпретация
+   условия → assertion_failed. Показательно: think-режим не защищает от
+   неправильной логики, а лишь формализует вывод.</li>
+<li><strong>Характерные провалы обеих (HumanEval/101)</strong> — <code>words_string</code>: и база, и
+   дообученная игнорируют docstring-примеры и дают naive <code>split()</code>.</li>
+<li><strong>Эффективность.</strong> Base отвечает короче (median 54 токена против 163) —
+   think-блок добавляет ~100 токенов рассуждения. Полное время прогона
+   (164 задачи, wall_time): 23 мин у базы против 86 мин у дообученной —
+   рассуждающий режим ~3.7× медленнее на генерацию.</li>
+</ol>
+<h2>Вывод для курсовой</h2>
+<p>HumanEval подтвердил <strong>формат-дисциплину</strong> дообученной модели (100% adherence
+к think+answer формату), но <strong>не подтвердил прироста точности</strong> на этом
+внешнем бенчмарке: 62.2% у обеих моделей, решения — на разных 102 задачах
+(84 общих). Совместно с APPS-200 (base 24.0% → final 27.5%) картина такая:
+GRPO-дообучение эффективно на своём распределении задач и дисциплинирует
+формат ответа, но не переносится как «универсальный» прирост точности на
+другой бенчмарк — типичный результат для small-model fine-tuning.</p>
+<h2>Файлы</h2>
+<ul>
+<li><code>results/grpo_v4.2-1_final_think_20261204_105256/</code> — <code>summary.json</code>,
+  <code>report.md</code>, <code>per_problem.csv</code>, <code>predictions.jsonl</code></li>
+<li><code>results/base_qwen2.5_coder_1.5b_plain_20261204_121918/</code> — то же</li>
+<li><code>model_answer_comparison/</code> — 15 задач с полными реальными ответами обеих
+  моделей (README.md + comparison.csv + md-файлы на задачу)</li>
+<li><code>compare_humaneval_runs.py</code> — скрипт, генерирующий <code>model_answer_comparison/</code></li>
+</ul>
+</main>
+<footer class="tasknav">Сгенерировано из markdown-отчётов · 2026-12-05</footer>
+</body>
+</html>

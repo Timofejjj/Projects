@@ -1,0 +1,2 @@
+source: github:openai/human-eval:data/HumanEval.jsonl.gz
+note: official OpenAI HumanEval dataset (Chen et al., 2021, 'Evaluating Large Language Models Trained on Code')

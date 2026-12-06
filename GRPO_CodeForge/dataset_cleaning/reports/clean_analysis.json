@@ -1,0 +1,522 @@
+[
+  {
+    "problem_id": 421,
+    "fn_name": "findTheLongestSubstring",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"eleetminicoworoep\""
+      ]
+    ],
+    "raw_outputs": [
+      13
+    ],
+    "clean_inputs": [
+      [
+        "eleetminicoworoep"
+      ]
+    ],
+    "clean_outputs": [
+      13
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        13
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "eleetminicoworoep"
+      ]
+    ],
+    "new_outputs": [
+      13
+    ]
+  },
+  {
+    "problem_id": 2522,
+    "fn_name": "reformat",
+    "difficulty": "introductory",
+    "raw_inputs": [
+      [
+        "\"a0b1c2\""
+      ]
+    ],
+    "raw_outputs": [
+      ""
+    ],
+    "clean_inputs": [
+      [
+        "a0b1c2"
+      ]
+    ],
+    "clean_outputs": [
+      ""
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "0a1b2c",
+        "",
+        "c2o0v1i9d",
+        "1a2b3"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "a0b1c2"
+      ]
+    ],
+    "new_outputs": [
+      "0a1b2c"
+    ]
+  },
+  {
+    "problem_id": 2442,
+    "fn_name": "makeGood",
+    "difficulty": "introductory",
+    "raw_inputs": [
+      [
+        "\"leEeetcode\""
+      ]
+    ],
+    "raw_outputs": [
+      "\"leetcode\""
+    ],
+    "clean_inputs": [
+      [
+        "leEeetcode"
+      ]
+    ],
+    "clean_outputs": [
+      "leetcode"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "leetcode",
+        "",
+        "s"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "leEeetcode"
+      ]
+    ],
+    "new_outputs": [
+      "leetcode"
+    ]
+  },
+  {
+    "problem_id": 327,
+    "fn_name": "convert",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"PAYPALISHIRING\"",
+        3
+      ]
+    ],
+    "raw_outputs": [
+      "\"PSIPYAIHRN\"ALIG"
+    ],
+    "clean_inputs": [
+      [
+        "PAYPALISHIRING",
+        3
+      ]
+    ],
+    "clean_outputs": [
+      "\"PSIPYAIHRN\"ALIG"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "PAHNAPLSIIGYIR",
+        "PINALSIGYAHRPI"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "PAYPALISHIRING",
+        3
+      ]
+    ],
+    "new_outputs": [
+      "PAHNAPLSIIGYIR"
+    ]
+  },
+  {
+    "problem_id": 331,
+    "fn_name": "isNumber",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"0\""
+      ]
+    ],
+    "raw_outputs": [
+      false
+    ],
+    "clean_inputs": [
+      [
+        "0"
+      ]
+    ],
+    "clean_outputs": [
+      false
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "0"
+      ]
+    ],
+    "new_outputs": [
+      true
+    ]
+  },
+  {
+    "problem_id": 2425,
+    "fn_name": "addStrings",
+    "difficulty": "introductory",
+    "raw_inputs": [
+      [
+        "\"0\"",
+        "\"0\""
+      ]
+    ],
+    "raw_outputs": [
+      "172"
+    ],
+    "clean_inputs": [
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "clean_outputs": [
+      "172"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "0",
+        "579"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "new_outputs": [
+      "0"
+    ]
+  },
+  {
+    "problem_id": 237,
+    "fn_name": "minFlipsMonoIncr",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"00110\""
+      ]
+    ],
+    "raw_outputs": [
+      2
+    ],
+    "clean_inputs": [
+      [
+        "00110"
+      ]
+    ],
+    "clean_outputs": [
+      2
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        1,
+        2,
+        2
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "00110"
+      ]
+    ],
+    "new_outputs": [
+      1
+    ]
+  },
+  {
+    "problem_id": 150,
+    "fn_name": "removeDuplicates",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"abcd\"",
+        2
+      ]
+    ],
+    "raw_outputs": [
+      "\"abcd\""
+    ],
+    "clean_inputs": [
+      [
+        "abcd",
+        2
+      ]
+    ],
+    "clean_outputs": [
+      "abcd"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "abcd",
+        "aa",
+        "ps"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "abcd",
+        2
+      ]
+    ],
+    "new_outputs": [
+      "abcd"
+    ]
+  },
+  {
+    "problem_id": 231,
+    "fn_name": "removeKdigits",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"1432219\"",
+        3
+      ]
+    ],
+    "raw_outputs": [
+      "\"1219\""
+    ],
+    "clean_inputs": [
+      [
+        "1432219",
+        3
+      ]
+    ],
+    "clean_outputs": [
+      "1219"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "1219",
+        "200",
+        "0"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "1432219",
+        3
+      ]
+    ],
+    "new_outputs": [
+      "1219"
+    ]
+  },
+  {
+    "problem_id": 505,
+    "fn_name": "reverseParentheses",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"(abcd)\""
+      ]
+    ],
+    "raw_outputs": [
+      "\"dcba\""
+    ],
+    "clean_inputs": [
+      [
+        "(abcd)"
+      ]
+    ],
+    "clean_outputs": [
+      "dcba"
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "dcba",
+        "iloveu",
+        "leetcode"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "(abcd)"
+      ]
+    ],
+    "new_outputs": [
+      "dcba"
+    ]
+  },
+  {
+    "problem_id": 165,
+    "fn_name": "minInteger",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"4321\"",
+        4
+      ]
+    ],
+    "raw_outputs": [
+      "1\"432\""
+    ],
+    "clean_inputs": [
+      [
+        "4321",
+        4
+      ]
+    ],
+    "clean_outputs": [
+      "1\"432\""
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        "1342",
+        "010",
+        "36789"
+      ]
+    },
+    "ref_error": null,
+    "verdict": "FIX_OUTPUT",
+    "new_inputs": [
+      [
+        "4321",
+        4
+      ]
+    ],
+    "new_outputs": [
+      "1342"
+    ]
+  },
+  {
+    "problem_id": 501,
+    "fn_name": "calculate",
+    "difficulty": "interview",
+    "raw_inputs": [
+      [
+        "\"3+2*2\""
+      ]
+    ],
+    "raw_outputs": [
+      7
+    ],
+    "clean_inputs": [
+      [
+        "3+2*2"
+      ]
+    ],
+    "clean_outputs": [
+      7
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        7,
+        1,
+        5
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "3+2*2"
+      ]
+    ],
+    "new_outputs": [
+      7
+    ]
+  },
+  {
+    "problem_id": 2437,
+    "fn_name": "isPalindrome",
+    "difficulty": "introductory",
+    "raw_inputs": [
+      [
+        "\"A man, a plan, a canal: Panama\""
+      ]
+    ],
+    "raw_outputs": [
+      true
+    ],
+    "clean_inputs": [
+      [
+        "A man, a plan, a canal: Panama"
+      ]
+    ],
+    "clean_outputs": [
+      true
+    ],
+    "example_selfcheck": {
+      "ok": true,
+      "ref_results_on_examples": [
+        true,
+        false
+      ]
+    },
+    "ref_error": null,
+    "verdict": "UNWRAP_OK",
+    "new_inputs": [
+      [
+        "A man, a plan, a canal: Panama"
+      ]
+    ],
+    "new_outputs": [
+      true
+    ]
+  }
+]

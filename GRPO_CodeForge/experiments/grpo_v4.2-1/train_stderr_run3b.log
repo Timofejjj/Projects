@@ -1,0 +1,63 @@
+01:44:30 - INFO - Режим: full run (max_steps=400, save_steps=25, resume=D:\BSU\course_Work_2\experiments\grpo_v4.2-1\checkpoints\checkpoint-50)
+01:44:30 - INFO - Загрузка 4-битной базовой модели и токенизатора...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<07:07,  1.27s/it]Loading weights:   1%|          | 3/338 [00:01<02:13,  2.52it/s]Loading weights:   1%|▏         | 5/338 [00:01<01:15,  4.43it/s]Loading weights:   5%|▍         | 16/338 [00:01<00:17, 18.11it/s]Loading weights:   8%|▊         | 27/338 [00:01<00:10, 30.20it/s]Loading weights:   9%|▉         | 32/338 [00:02<00:09, 31.96it/s]Loading weights:  12%|█▏        | 40/338 [00:02<00:07, 37.94it/s]Loading weights:  15%|█▌        | 51/338 [00:02<00:05, 48.35it/s]Loading weights:  17%|█▋        | 57/338 [00:02<00:05, 47.70it/s]Loading weights:  19%|█▉        | 64/338 [00:02<00:05, 47.31it/s]Loading weights:  22%|██▏       | 75/338 [00:02<00:04, 56.91it/s]Loading weights:  24%|██▍       | 82/338 [00:02<00:04, 56.72it/s]Loading weights:  26%|██▌       | 88/338 [00:02<00:04, 54.85it/s]Loading weights:  29%|██▉       | 99/338 [00:03<00:03, 62.93it/s]Loading weights:  31%|███▏      | 106/338 [00:03<00:03, 59.86it/s]Loading weights:  33%|███▎      | 113/338 [00:03<00:04, 51.34it/s]Loading weights:  37%|███▋      | 124/338 [00:03<00:03, 60.23it/s]Loading weights:  40%|███▉      | 135/338 [00:03<00:03, 64.33it/s]Loading weights:  42%|████▏     | 142/338 [00:03<00:03, 61.07it/s]Loading weights:  44%|████▍     | 149/338 [00:04<00:03, 52.10it/s]Loading weights:  47%|████▋     | 160/338 [00:04<00:03, 58.61it/s]Loading weights:  51%|█████     | 171/338 [00:04<00:02, 64.75it/s]Loading weights:  53%|█████▎    | 178/338 [00:04<00:02, 61.53it/s]Loading weights:  55%|█████▍    | 185/338 [00:04<00:02, 52.85it/s]Loading weights:  58%|█████▊    | 196/338 [00:04<00:02, 60.03it/s]Loading weights:  61%|██████    | 207/338 [00:04<00:01, 66.25it/s]Loading weights:  63%|██████▎   | 214/338 [00:05<00:02, 61.36it/s]Loading weights:  65%|██████▌   | 221/338 [00:05<00:02, 52.03it/s]Loading weights:  69%|██████▊   | 232/338 [00:05<00:01, 59.60it/s]Loading weights:  72%|███████▏  | 243/338 [00:05<00:01, 66.15it/s]Loading weights:  74%|███████▍  | 250/338 [00:05<00:01, 61.20it/s]Loading weights:  76%|███████▌  | 257/338 [00:05<00:01, 52.75it/s]Loading weights:  79%|███████▉  | 268/338 [00:05<00:01, 60.11it/s]Loading weights:  83%|████████▎ | 279/338 [00:06<00:00, 65.07it/s]Loading weights:  85%|████████▍ | 286/338 [00:06<00:00, 62.25it/s]Loading weights:  87%|████████▋ | 293/338 [00:06<00:00, 51.65it/s]Loading weights:  90%|████████▉ | 304/338 [00:06<00:00, 57.67it/s]Loading weights:  93%|█████████▎| 315/338 [00:06<00:00, 60.31it/s]Loading weights:  95%|█████████▌| 322/338 [00:06<00:00, 57.65it/s]Loading weights:  97%|█████████▋| 328/338 [00:07<00:00, 50.99it/s]Loading weights: 100%|██████████| 338/338 [00:07<00:00, 47.30it/s]
+01:44:39 - INFO - Рестарт: подключение LoRA-адаптера из чекпоинта: D:\BSU\course_Work_2\experiments\grpo_v4.2-1\checkpoints\checkpoint-50
+01:44:39 - INFO - Загрузка датасета: D:\BSU\course_Work_2\dataset\processed\train_v4_2_1.jsonl
+01:44:40 - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"
+01:44:40 - INFO - В обучении участвует 2553 задач.
+01:44:40 - INFO - Конфигурация гиперпараметров GRPO v4.2-1...
+01:44:40 - INFO - Инициализация GRPOTrainer поверх существующего LoRA-адаптера...
+01:44:40 - INFO - >>> СТАРТ ДООБУЧЕНИЯ GRPO v4.2-1 <<<
+01:44:41 - INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/trl/GRPOTrainer "HTTP/1.1 200 OK"
+  0%|          | 0/400 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\BSU\course_Work_2\src\training\train_grpo_v4_2_1.py", line 297, in <module>
+    main()
+  File "D:\BSU\course_Work_2\src\training\train_grpo_v4_2_1.py", line 284, in main
+    trainer.train(resume_from_checkpoint=str(resume_path) if resume_from else None)
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\transformers\trainer.py", line 1559, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\transformers\trainer.py", line 1643, in _inner_training_loop
+    self._run_epoch(
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\transformers\trainer.py", line 1889, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\trainer\grpo_trainer.py", line 1512, in training_step
+    output = super().training_step(model, inputs, num_items_in_batch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\transformers\trainer.py", line 2056, in training_step
+    inputs = self._prepare_inputs(inputs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\extras\profiling.py", line 211, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\trainer\grpo_trainer.py", line 1541, in _prepare_inputs
+    generation_batch = self._generate_and_score_completions(generation_batch)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\trainer\grpo_trainer.py", line 2753, in _generate_and_score_completions
+    rewards_per_func = self._calculate_rewards(inputs, prompts, completions, completion_ids_list)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\extras\profiling.py", line 211, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\.venv\Lib\site-packages\trl\trainer\grpo_trainer.py", line 1626, in _calculate_rewards
+    output_reward_func = reward_func(
+                         ^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\src\training\rewards.py", line 211, in correctness_reward_func
+    sandbox = get_sandbox()
+              ^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\src\training\rewards.py", line 40, in get_sandbox
+    _SANDBOX_INSTANCE = DockerSandbox()
+                        ^^^^^^^^^^^^^^^
+  File "D:\BSU\course_Work_2\src\sandbox\runner.py", line 41, in __init__
+    self._check_health()
+  File "D:\BSU\course_Work_2\src\sandbox\runner.py", line 50, in _check_health
+    raise ConnectionError(
+ConnectionError: 
+[ОШИБКА]: Сервис песочницы Docker не запущен!
+Запусти контейнер в терминале командой: docker compose up -d
+
+  0%|          | 0/400 [05:52<?, ?it/s]

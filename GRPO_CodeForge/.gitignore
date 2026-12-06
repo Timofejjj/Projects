@@ -1,0 +1,31 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Models & weights (too heavy for git) ---
+models/
+experiments/*/checkpoints/
+experiments/*/final_adapter/
+experiments/*/dry_run/
+*.safetensors
+*.pt
+*.bin
+
+# --- Raw data (downloaded by scripts) ---
+dataset/raw/
+dataset/processed/*.backup_*
+*.bak
+
+# --- Local runtime artifacts ---
+web_stand/logs/
+experiments/*/logs/
+runs/

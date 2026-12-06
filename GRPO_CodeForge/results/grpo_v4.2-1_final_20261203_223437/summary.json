@@ -1,0 +1,289 @@
+{
+  "config": {
+    "run_name": "grpo_v4.2-1_final",
+    "timestamp": "2026-12-04 00:44:17",
+    "base_model_path": "models\\base\\Qwen2.5-Coder-1.5B-Instruct",
+    "adapter_path": "D:\\BSU\\course_Work_2\\experiments\\grpo_v4.2-1\\final_adapter",
+    "dataset_path": "D:\\BSU\\course_Work_2\\dataset\\test_dataset\\test_tasks.jsonl",
+    "num_samples": 1,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "max_new_tokens": 1024,
+    "think_mode": "normal",
+    "seed": 42,
+    "limit": null
+  },
+  "total_wall_time_sec": 7769.72,
+  "overall": {
+    "num_problems": 200,
+    "num_total_samples": 200,
+    "correctness": {
+      "pass@1": 0.275,
+      "mean_test_pass_rate": 0.3909,
+      "syntax_valid_rate": 1.0,
+      "code_extracted_rate": 1.0
+    },
+    "format_compliance": {
+      "structure_ok_rate": 0.96,
+      "code_block_ok_rate": 0.96,
+      "clean_end_ok_rate": 0.96,
+      "truncation_rate": 0.0
+    },
+    "code_quality_radon_all_valid": {
+      "avg_cyclomatic_complexity": 3.6618,
+      "max_cyclomatic_complexity_mean": 3.775,
+      "avg_maintainability_index": 80.3265,
+      "avg_sloc": 10.91
+    },
+    "code_quality_radon_solved_only": {
+      "avg_cyclomatic_complexity": 3.5673,
+      "avg_maintainability_index": 81.3365,
+      "avg_sloc": 9.5455
+    },
+    "efficiency": {
+      "avg_generated_tokens": 220.37,
+      "avg_think_chars": 383.265,
+      "avg_generation_time_sec": 38.5853,
+      "avg_execution_time_sec": 0.2593
+    },
+    "failure_reasons": {
+      "passed": 55,
+      "runtime_error": 34,
+      "timeout": 4,
+      "wrong_answer": 107
+    }
+  },
+  "by_difficulty": {
+    "competition": {
+      "num_problems": 7,
+      "num_total_samples": 7,
+      "correctness": {
+        "pass@1": 0.0,
+        "mean_test_pass_rate": 0.1542,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 0.7143,
+        "code_block_ok_rate": 0.7143,
+        "clean_end_ok_rate": 0.7143,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 3.8571,
+        "max_cyclomatic_complexity_mean": 4.4286,
+        "avg_maintainability_index": 80.1986,
+        "avg_sloc": 15.5714
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": null,
+        "avg_maintainability_index": null,
+        "avg_sloc": null
+      },
+      "efficiency": {
+        "avg_generated_tokens": 373.0,
+        "avg_think_chars": 616.2857,
+        "avg_generation_time_sec": 62.994,
+        "avg_execution_time_sec": 0.1174
+      },
+      "failure_reasons": {
+        "runtime_error": 2,
+        "wrong_answer": 5
+      }
+    },
+    "interview": {
+      "num_problems": 60,
+      "num_total_samples": 60,
+      "correctness": {
+        "pass@1": 0.2167,
+        "mean_test_pass_rate": 0.2375,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 0.9167,
+        "code_block_ok_rate": 0.9167,
+        "clean_end_ok_rate": 0.9167,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 3.625,
+        "max_cyclomatic_complexity_mean": 3.8167,
+        "avg_maintainability_index": 76.769,
+        "avg_sloc": 13.05
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": 3.1154,
+        "avg_maintainability_index": 83.2492,
+        "avg_sloc": 10.5385
+      },
+      "efficiency": {
+        "avg_generated_tokens": 259.1,
+        "avg_think_chars": 450.5333,
+        "avg_generation_time_sec": 44.9881,
+        "avg_execution_time_sec": 0.1351
+      },
+      "failure_reasons": {
+        "passed": 13,
+        "runtime_error": 19,
+        "timeout": 1,
+        "wrong_answer": 27
+      }
+    },
+    "introductory": {
+      "num_problems": 133,
+      "num_total_samples": 133,
+      "correctness": {
+        "pass@1": 0.3158,
+        "mean_test_pass_rate": 0.4726,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 0.9925,
+        "code_block_ok_rate": 0.9925,
+        "clean_end_ok_rate": 0.9925,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 3.6682,
+        "max_cyclomatic_complexity_mean": 3.7218,
+        "avg_maintainability_index": 81.938,
+        "avg_sloc": 9.6992
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": 3.7071,
+        "avg_maintainability_index": 80.7445,
+        "avg_sloc": 9.2381
+      },
+      "efficiency": {
+        "avg_generated_tokens": 194.8647,
+        "avg_think_chars": 340.6541,
+        "avg_generation_time_sec": 34.4121,
+        "avg_execution_time_sec": 0.3228
+      },
+      "failure_reasons": {
+        "passed": 42,
+        "runtime_error": 13,
+        "timeout": 3,
+        "wrong_answer": 75
+      }
+    }
+  },
+  "by_mode": {
+    "fn": {
+      "num_problems": 152,
+      "num_total_samples": 152,
+      "correctness": {
+        "pass@1": 0.2763,
+        "mean_test_pass_rate": 0.4217,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 0.9934,
+        "code_block_ok_rate": 0.9934,
+        "clean_end_ok_rate": 0.9934,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 3.8939,
+        "max_cyclomatic_complexity_mean": 4.0066,
+        "avg_maintainability_index": 80.3951,
+        "avg_sloc": 10.2632
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": 3.7905,
+        "avg_maintainability_index": 80.5229,
+        "avg_sloc": 9.1905
+      },
+      "efficiency": {
+        "avg_generated_tokens": 203.3882,
+        "avg_think_chars": 355.9211,
+        "avg_generation_time_sec": 35.854,
+        "avg_execution_time_sec": 0.3308
+      },
+      "failure_reasons": {
+        "passed": 42,
+        "runtime_error": 27,
+        "timeout": 4,
+        "wrong_answer": 79
+      }
+    },
+    "starter_only": {
+      "num_problems": 5,
+      "num_total_samples": 5,
+      "correctness": {
+        "pass@1": 0.6,
+        "mean_test_pass_rate": 0.6,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 1.0,
+        "code_block_ok_rate": 1.0,
+        "clean_end_ok_rate": 1.0,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 3.4,
+        "max_cyclomatic_complexity_mean": 3.4,
+        "avg_maintainability_index": 88.548,
+        "avg_sloc": 12.6
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": 4.3333,
+        "avg_maintainability_index": 82.6467,
+        "avg_sloc": 13.0
+      },
+      "efficiency": {
+        "avg_generated_tokens": 217.2,
+        "avg_think_chars": 288.8,
+        "avg_generation_time_sec": 37.5524,
+        "avg_execution_time_sec": 0.016
+      },
+      "failure_reasons": {
+        "passed": 3,
+        "wrong_answer": 2
+      }
+    },
+    "stdin": {
+      "num_problems": 43,
+      "num_total_samples": 43,
+      "correctness": {
+        "pass@1": 0.2326,
+        "mean_test_pass_rate": 0.2577,
+        "syntax_valid_rate": 1.0,
+        "code_extracted_rate": 1.0
+      },
+      "format_compliance": {
+        "structure_ok_rate": 0.8372,
+        "code_block_ok_rate": 0.8372,
+        "clean_end_ok_rate": 0.8372,
+        "truncation_rate": 0.0
+      },
+      "code_quality_radon_all_valid": {
+        "avg_cyclomatic_complexity": 2.8721,
+        "max_cyclomatic_complexity_mean": 3.0,
+        "avg_maintainability_index": 79.1277,
+        "avg_sloc": 13.0
+      },
+      "code_quality_radon_solved_only": {
+        "avg_cyclomatic_complexity": 2.4,
+        "avg_maintainability_index": 84.361,
+        "avg_sloc": 10.0
+      },
+      "efficiency": {
+        "avg_generated_tokens": 280.7674,
+        "avg_think_chars": 490.907,
+        "avg_generation_time_sec": 48.3603,
+        "avg_execution_time_sec": 0.0348
+      },
+      "failure_reasons": {
+        "passed": 10,
+        "runtime_error": 7,
+        "wrong_answer": 26
+      }
+    }
+  }
+}

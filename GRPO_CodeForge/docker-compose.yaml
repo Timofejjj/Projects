@@ -1,0 +1,18 @@
+services:
+  sandbox:
+    image: python:3.11-slim
+    container_name: grpo_sandbox
+    ports:
+      - "127.0.0.1:5050:5050"
+    volumes:
+      - ./docker/sandbox/server.py:/app/server.py:ro
+    working_dir: /app
+    command: ["python", "-u", "/app/server.py"]
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 512M
+    tmpfs:
+      - /tmp:rw,size=128m
+    restart: unless-stopped
